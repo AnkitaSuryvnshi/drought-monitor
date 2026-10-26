@@ -1,0 +1,6 @@
+venv/
+data_backup/
+data_before_cropland/
+__pycache__/
+*.pyc
+our-philosophy-*.json

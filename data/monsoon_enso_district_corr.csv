@@ -1,0 +1,642 @@
+district_id,state,r_MAM
+andaman and nicobar islands|nicobar,Andaman & Nicobar Island,0.3518214641311049
+andaman and nicobar islands|north and middle andaman,Andaman & Nicobar Island,-0.277651529543405
+andaman and nicobar islands|south andaman,Andaman & Nicobar Island,-0.18481642302875878
+andhra pradesh|adilabad,Andhra Pradesh,-0.04261730984834433
+andhra pradesh|anantapur,Andhra Pradesh,0.02722047854761784
+andhra pradesh|chittoor,Andhra Pradesh,-0.16028601595905087
+andhra pradesh|east godavari,Andhra Pradesh,-0.060715355395949126
+andhra pradesh|guntur,Andhra Pradesh,-0.08959422799397199
+andhra pradesh|hyderabad,Andhra Pradesh,-0.09158642424264303
+andhra pradesh|karimnagar,Andhra Pradesh,-0.021161903948353794
+andhra pradesh|khammam,Andhra Pradesh,-0.08668493004595242
+andhra pradesh|krishna,Andhra Pradesh,-0.1191140587112865
+andhra pradesh|kurnool,Andhra Pradesh,0.03148526474077018
+andhra pradesh|mahbubnagar,Andhra Pradesh,-0.07585126211804767
+andhra pradesh|medak,Andhra Pradesh,-0.08995193196075255
+andhra pradesh|nalgonda,Andhra Pradesh,-0.10680699215403101
+andhra pradesh|nizamabad,Andhra Pradesh,-0.09649085982481556
+andhra pradesh|prakasam,Andhra Pradesh,-0.014727193738840016
+andhra pradesh|rangareddy,Andhra Pradesh,-0.12140646250916541
+andhra pradesh|sri potti sriramulu nellore,Andhra Pradesh,-0.038833899608279855
+andhra pradesh|srikakulam,Andhra Pradesh,-0.04607366907525473
+andhra pradesh|visakhapatnam,Andhra Pradesh,0.0254699010115061
+andhra pradesh|vizianagaram,Andhra Pradesh,-0.04121591105353733
+andhra pradesh|warangal,Andhra Pradesh,-0.07211808928343785
+andhra pradesh|west godavari,Andhra Pradesh,-0.06923841113202105
+andhra pradesh|y s r,Andhra Pradesh,-0.08318047161912377
+arunanchal pradesh|anjaw,Arunanchal Pradesh,-0.07455509171013583
+arunanchal pradesh|changlang,Arunanchal Pradesh,0.006463715946137368
+arunanchal pradesh|dibang valley,Arunanchal Pradesh,-0.12742501464514042
+arunanchal pradesh|east kameng,Arunanchal Pradesh,0.04220429056478318
+arunanchal pradesh|east siang,Arunanchal Pradesh,-0.02707150110396767
+arunanchal pradesh|kurung kumey,Arunanchal Pradesh,-0.13774727712642357
+arunanchal pradesh|lohit,Arunanchal Pradesh,-0.09773952953530844
+arunanchal pradesh|lower dibang valley,Arunanchal Pradesh,-0.08042374661610723
+arunanchal pradesh|lower subansiri,Arunanchal Pradesh,-0.18544895445995177
+arunanchal pradesh|papum pare,Arunanchal Pradesh,0.13505116239771367
+arunanchal pradesh|tawang,Arunanchal Pradesh,-0.019522599391468564
+arunanchal pradesh|tirap,Arunanchal Pradesh,-0.1684972801218109
+arunanchal pradesh|upper siang,Arunanchal Pradesh,-0.050115067417777846
+arunanchal pradesh|upper subansiri,Arunanchal Pradesh,-0.1284363348237793
+arunanchal pradesh|west kameng,Arunanchal Pradesh,0.07526978103504871
+arunanchal pradesh|west siang,Arunanchal Pradesh,-0.14340820759327197
+assam|baksa,Assam,0.060469329633289805
+assam|barpeta,Assam,0.04817224933508941
+assam|bongaigaon,Assam,0.18135408964552494
+assam|cachar,Assam,0.10221247380679548
+assam|chirang,Assam,0.19553512842234164
+assam|darrang,Assam,-0.0888106367005869
+assam|dhemaji,Assam,-0.21276774594252945
+assam|dhubri,Assam,0.43629995539358146
+assam|dibrugarh,Assam,-0.24946410283072015
+assam|dima hasao,Assam,0.07920347270106672
+assam|goalpara,Assam,0.27655793542733526
+assam|golaghat,Assam,0.19526150783320875
+assam|hailakandi,Assam,0.0002824028886512644
+assam|jorhat,Assam,0.02640742329832235
+assam|kamrup,Assam,-0.05671921184912854
+assam|kamrup metropolitan,Assam,-0.08376878845837936
+assam|karbi anglong,Assam,0.12150426959140345
+assam|karimganj,Assam,0.057514582988467344
+assam|kokrajhar,Assam,0.2890309314294305
+assam|lakhimpur,Assam,0.08126166415424967
+assam|marigaon,Assam,-0.05586459071624381
+assam|nagaon,Assam,0.06527545979805274
+assam|nalbari,Assam,-0.04815380581349646
+assam|sivasagar,Assam,-0.2143197193071944
+assam|sonitpur,Assam,0.08461358313824964
+assam|tinsukia,Assam,-0.18911152832652442
+assam|udalguri,Assam,-0.04886085223948465
+bihar|araria,Bihar,0.286804068943316
+bihar|arwal,Bihar,-0.12765207314489935
+bihar|aurangabad,Bihar,-0.055481427083281194
+bihar|banka,Bihar,0.10502037175705982
+bihar|begusarai,Bihar,0.057582777526139356
+bihar|bhagalpur,Bihar,0.35915298765967035
+bihar|bhojpur,Bihar,-0.18908771811926608
+bihar|buxar,Bihar,-0.21394518852885738
+bihar|darbhanga,Bihar,-0.06579135121317005
+bihar|gaya,Bihar,-0.027974684998933054
+bihar|gopalganj,Bihar,-0.30733994439498824
+bihar|jamui,Bihar,0.06089324528025914
+bihar|jehanabad,Bihar,-0.1204663706320067
+bihar|kaimur bhabua,Bihar,-0.14159496056513848
+bihar|katihar,Bihar,0.46067037970793867
+bihar|khagaria,Bihar,0.22942364338741567
+bihar|kishanganj,Bihar,0.34727132243811704
+bihar|lakhisarai,Bihar,0.08678169266418002
+bihar|madhepura,Bihar,0.27828299636813936
+bihar|madhubani,Bihar,-0.09646215939695785
+bihar|munger,Bihar,0.09661811474517078
+bihar|muzaffarpur,Bihar,-0.24997798127336657
+bihar|nalanda,Bihar,-0.06416430376821462
+bihar|nawada,Bihar,0.07165350957943914
+bihar|pashchim champaran,Bihar,-0.34008929723913583
+bihar|patna,Bihar,-0.12322427304428565
+bihar|purba champaran,Bihar,-0.274555322004665
+bihar|purnia,Bihar,0.40194786457270226
+bihar|rohtas,Bihar,-0.11772956706496879
+bihar|saharsa,Bihar,0.17908647039744133
+bihar|samastipur,Bihar,-0.02592572444286238
+bihar|saran chhapra,Bihar,-0.2911137349604981
+bihar|sheikhpura,Bihar,0.06274669333184262
+bihar|sheohar,Bihar,-0.3040706420735729
+bihar|sitamarhi,Bihar,-0.2304989814717869
+bihar|siwan,Bihar,-0.3306854628267065
+bihar|supaul,Bihar,0.13269691956556054
+bihar|vaishali,Bihar,-0.1510509462777646
+chandigarh|chandigarh,Chandigarh,0.10581388857793358
+chhattisgarh|bastar,Chhattisgarh,-0.06027382709317824
+chhattisgarh|bijapur,Chhattisgarh,-0.0969066203229625
+chhattisgarh|bilaspur,Chhattisgarh,-0.18479447029906532
+chhattisgarh|dakshin bastar dantewada,Chhattisgarh,-0.07608189197571488
+chhattisgarh|dhamtari,Chhattisgarh,-0.3007393600288574
+chhattisgarh|durg,Chhattisgarh,-0.2431001322804083
+chhattisgarh|janjgir champa,Chhattisgarh,-0.25277873435913034
+chhattisgarh|jashpur,Chhattisgarh,-0.1919623912731725
+chhattisgarh|kabeerdham,Chhattisgarh,-0.20892500003346326
+chhattisgarh|korba,Chhattisgarh,-0.23927189767374232
+chhattisgarh|koriya,Chhattisgarh,0.023557778659121276
+chhattisgarh|mahasamund,Chhattisgarh,-0.30240223003791994
+chhattisgarh|narayanpur,Chhattisgarh,-0.08183581602615549
+chhattisgarh|raigarh,Chhattisgarh,-0.3057946392804249
+chhattisgarh|raipur,Chhattisgarh,-0.2522446149409208
+chhattisgarh|rajnandgaon,Chhattisgarh,-0.20092239706429849
+chhattisgarh|surguja,Chhattisgarh,-0.042690123471516274
+chhattisgarh|uttar bastar kanker,Chhattisgarh,-0.21854644475283297
+dadara and nagar havelli|dadra and nagar haveli,Dadara & Nagar Havelli,0.002028958598505261
+daman and diu|daman,Daman & Diu,-0.0729339544207641
+daman and diu|diu,Daman & Diu,-0.12678966727486282
+delhi|central,NCT of Delhi,-0.14416332233041165
+delhi|east,NCT of Delhi,-0.16478308980554707
+delhi|new delhi,NCT of Delhi,-0.13976704905123713
+delhi|north,NCT of Delhi,-0.14963691921178446
+delhi|north east,NCT of Delhi,-0.16902630510150238
+delhi|north west,NCT of Delhi,-0.1609639425817527
+delhi|south,NCT of Delhi,-0.16348834273038507
+delhi|south west,NCT of Delhi,-0.1613440733072505
+delhi|west,NCT of Delhi,-0.16325609198963778
+goa|north goa,Goa,0.055108600309475675
+goa|south goa,Goa,0.03408683828289332
+gujarat|ahmadabad,Gujarat,0.01191740749334086
+gujarat|amreli,Gujarat,-0.02787988529409214
+gujarat|anand,Gujarat,0.015086903827616068
+gujarat|banas kantha,Gujarat,0.014453096238633932
+gujarat|bharuch,Gujarat,-0.03205451850716238
+gujarat|bhavnagar,Gujarat,-0.06973298269499359
+gujarat|dohad,Gujarat,0.13319567444524336
+gujarat|gandhinagar,Gujarat,0.04666809305840602
+gujarat|jamnagar,Gujarat,0.002266769615958954
+gujarat|junagadh,Gujarat,-0.04378366817471729
+gujarat|kachchh,Gujarat,-0.06440170232845234
+gujarat|kheda,Gujarat,0.062232240568830144
+gujarat|mahesana,Gujarat,0.014023383926197982
+gujarat|narmada,Gujarat,-0.031072612695006926
+gujarat|navsari,Gujarat,-0.010464138253955675
+gujarat|panch mahals,Gujarat,0.10253604206836889
+gujarat|patan,Gujarat,0.00955042518229177
+gujarat|porbandar,Gujarat,-0.05217251911753665
+gujarat|rajkot,Gujarat,0.036045541681789646
+gujarat|sabar kantha,Gujarat,0.10207106448118607
+gujarat|surat,Gujarat,-0.01619719591788172
+gujarat|surendranagar,Gujarat,0.038851225934759974
+gujarat|tapi,Gujarat,0.04163679244666286
+gujarat|the dangs,Gujarat,0.021582608177903733
+gujarat|vadodara,Gujarat,0.04690282899666122
+gujarat|valsad,Gujarat,0.03146499531925147
+haryana|ambala,Haryana,0.10059655456038119
+haryana|bhiwani,Haryana,-0.1440728834295753
+haryana|faridabad,Haryana,-0.19153570375650697
+haryana|fatehabad,Haryana,-0.11665043809685571
+haryana|gurgaon,Haryana,-0.20493611469074233
+haryana|hisar,Haryana,-0.12680934600485372
+haryana|jhajjar,Haryana,-0.17343920245797434
+haryana|jind,Haryana,-0.0871222893943488
+haryana|kaithal,Haryana,-0.024711443781123645
+haryana|karnal,Haryana,-0.010366646928616711
+haryana|kurukshetra,Haryana,0.0549576782196498
+haryana|mahendragarh,Haryana,-0.20208216609678084
+haryana|mewat,Haryana,-0.15637149116180127
+haryana|palwal,Haryana,-0.1403073415278529
+haryana|panchkula,Haryana,0.12425183181680523
+haryana|panipat,Haryana,-0.11732687391404113
+haryana|rewari,Haryana,-0.2084983617547974
+haryana|rohtak,Haryana,-0.1080986317775305
+haryana|sirsa,Haryana,-0.20389550587961025
+haryana|sonipat,Haryana,-0.16520409493811317
+haryana|yamunanagar,Haryana,0.08534644513385586
+himachal pradesh|bilaspur,Himachal Pradesh,0.14225920136516898
+himachal pradesh|chamba,Himachal Pradesh,0.20806148075390074
+himachal pradesh|hamirpur,Himachal Pradesh,0.17636645074940624
+himachal pradesh|kangra,Himachal Pradesh,0.18374298396968358
+himachal pradesh|kinnaur,Himachal Pradesh,0.15016523313420152
+himachal pradesh|kullu,Himachal Pradesh,0.18511241920448746
+himachal pradesh|lahul and spiti,Himachal Pradesh,0.23174366659096013
+himachal pradesh|mandi,Himachal Pradesh,0.15642194834276835
+himachal pradesh|shimla,Himachal Pradesh,0.12528477433850474
+himachal pradesh|sirmaur,Himachal Pradesh,0.08282598715823558
+himachal pradesh|solan,Himachal Pradesh,0.1239764340822917
+himachal pradesh|una,Himachal Pradesh,0.19003119553451608
+jammu and kashmir|anantnag,Jammu & Kashmir,0.08897007157525956
+jammu and kashmir|badgam,Jammu & Kashmir,-0.14032918657359056
+jammu and kashmir|bandipore,Jammu & Kashmir,0.001457819745626826
+jammu and kashmir|baramula,Jammu & Kashmir,-0.09193633462696814
+jammu and kashmir|data not available,Jammu & Kashmir,0.04425276700065433
+jammu and kashmir|doda,Jammu & Kashmir,0.18040494148432942
+jammu and kashmir|ganderbal,Jammu & Kashmir,0.061257813668731204
+jammu and kashmir|jammu,Jammu & Kashmir,0.03569732280359956
+jammu and kashmir|kargil,Jammu & Kashmir,0.3018062126492425
+jammu and kashmir|kathua,Jammu & Kashmir,0.17217595720405696
+jammu and kashmir|kishtwar,Jammu & Kashmir,0.21971650089679154
+jammu and kashmir|kulgam,Jammu & Kashmir,-0.07670260994668597
+jammu and kashmir|kupwara,Jammu & Kashmir,-0.11561762173665148
+jammu and kashmir|leh ladakh,Jammu & Kashmir,0.27696319012488513
+jammu and kashmir|pulwama,Jammu & Kashmir,-0.018550571563611878
+jammu and kashmir|punch,Jammu & Kashmir,-0.16110851402947526
+jammu and kashmir|rajouri,Jammu & Kashmir,-0.10709357680917228
+jammu and kashmir|ramban,Jammu & Kashmir,0.08415116791023312
+jammu and kashmir|reasi,Jammu & Kashmir,-0.043829979334670276
+jammu and kashmir|samba,Jammu & Kashmir,0.1101770843381472
+jammu and kashmir|shupiyan,Jammu & Kashmir,-0.13401846660309152
+jammu and kashmir|srinagar,Jammu & Kashmir,0.026223763061467596
+jammu and kashmir|udhampur,Jammu & Kashmir,0.14083758818806616
+jharkhand|bokaro,Jharkhand,-0.009043962848851205
+jharkhand|chatra,Jharkhand,-0.03332167068293169
+jharkhand|deoghar,Jharkhand,0.08591229997843214
+jharkhand|dhanbad,Jharkhand,-0.0006756729799604316
+jharkhand|dumka,Jharkhand,0.1513038414117772
+jharkhand|garhwa,Jharkhand,-0.03872403107228957
+jharkhand|giridih,Jharkhand,0.03601291386705588
+jharkhand|godda,Jharkhand,0.17463216574740525
+jharkhand|gumla,Jharkhand,-0.1941205617312247
+jharkhand|hazaribagh,Jharkhand,-0.03031804301884904
+jharkhand|jamtara,Jharkhand,0.055135983385349405
+jharkhand|khunti,Jharkhand,-0.1911648011345341
+jharkhand|kodarma,Jharkhand,0.04808218360558159
+jharkhand|latehar,Jharkhand,-0.07419399439523432
+jharkhand|lohardaga,Jharkhand,-0.1403470455864682
+jharkhand|pakur,Jharkhand,0.20376600324367847
+jharkhand|palamu,Jharkhand,-0.020086033934199145
+jharkhand|pashchimi singhbhum,Jharkhand,-0.3408996649100108
+jharkhand|purbi singhbhum,Jharkhand,-0.3025528042913044
+jharkhand|ramgarh,Jharkhand,-0.06182527235373121
+jharkhand|ranchi,Jharkhand,-0.15374303069315423
+jharkhand|sahibganj,Jharkhand,0.30436594094017105
+jharkhand|saraikela kharsawan,Jharkhand,-0.2338383888950204
+jharkhand|simdega,Jharkhand,-0.2643150835825782
+karnataka|bagalkot,Karnataka,0.14996258691712164
+karnataka|bangalore,Karnataka,-0.1937504338898749
+karnataka|bangalore rural,Karnataka,-0.21944179509383457
+karnataka|belgaum,Karnataka,0.06932529070945592
+karnataka|bellary,Karnataka,0.08838337118174654
+karnataka|bidar,Karnataka,-0.11803769385293819
+karnataka|bijapur,Karnataka,0.12142122161085923
+karnataka|chamrajnagar,Karnataka,-0.30173174512619944
+karnataka|chikkaballapura,Karnataka,-0.17293449359214022
+karnataka|chikmagalur,Karnataka,-0.23310555696245905
+karnataka|chitradurga,Karnataka,-0.012908551259743219
+karnataka|dakshina kannada,Karnataka,-0.13343617081468712
+karnataka|davanagere,Karnataka,-0.0054225478317396865
+karnataka|dharwad,Karnataka,0.03712844398945299
+karnataka|gadag,Karnataka,0.11905231071610178
+karnataka|gulbarga,Karnataka,0.00799546154129106
+karnataka|hassan,Karnataka,-0.3101065023470766
+karnataka|haveri,Karnataka,-0.03203715646835727
+karnataka|kodagu,Karnataka,-0.35678701813768215
+karnataka|kolar,Karnataka,-0.1837674860323521
+karnataka|koppal,Karnataka,0.14911884946308096
+karnataka|mandya,Karnataka,-0.15482902535551146
+karnataka|mysore,Karnataka,-0.31498915664614846
+karnataka|raichur,Karnataka,0.11684521338287555
+karnataka|ramanagara,Karnataka,-0.14248677436426188
+karnataka|shimoga,Karnataka,-0.13832626164382927
+karnataka|tumkur,Karnataka,-0.12262118173206095
+karnataka|udupi,Karnataka,-0.04077175996078225
+karnataka|uttara kannada,Karnataka,-0.03993410015917347
+karnataka|yadgir,Karnataka,0.05912898251286967
+kerala|alappuzha,Kerala,-0.27746891908047355
+kerala|ernakulam,Kerala,-0.3904002488428287
+kerala|idukki,Kerala,-0.4023953060296295
+kerala|kannur,Kerala,-0.2401392695591273
+kerala|kasaragod,Kerala,-0.10153983527455042
+kerala|kollam,Kerala,-0.18191362205443665
+kerala|kottayam,Kerala,-0.34775249927626634
+kerala|kozhikode,Kerala,-0.3368453429391188
+kerala|malappuram,Kerala,-0.3681784033436594
+kerala|palakkad,Kerala,-0.3883885690419101
+kerala|pathanamthitta,Kerala,-0.33025704831597025
+kerala|thiruvananthapuram,Kerala,0.07680951050949583
+kerala|thrissur,Kerala,-0.3920403401448099
+kerala|wayanad,Kerala,-0.3365381480780815
+lakshadweep|lakshadweep,Lakshadweep,0.06142306171218124
+madhya pradesh|alirajpur,Madhya Pradesh,0.01569285300707975
+madhya pradesh|anuppur,Madhya Pradesh,-0.003008757520146653
+madhya pradesh|ashoknagar,Madhya Pradesh,0.05603150928223199
+madhya pradesh|balaghat,Madhya Pradesh,-0.07084747992354833
+madhya pradesh|barwani,Madhya Pradesh,-0.049834292380103555
+madhya pradesh|betul,Madhya Pradesh,-0.006324142705351617
+madhya pradesh|bhind,Madhya Pradesh,-0.26162458366624114
+madhya pradesh|bhopal,Madhya Pradesh,0.1837490974119077
+madhya pradesh|burhanpur,Madhya Pradesh,0.01284266235770749
+madhya pradesh|chhatarpur,Madhya Pradesh,0.04106508164507195
+madhya pradesh|chhindwara,Madhya Pradesh,-0.05713047637653112
+madhya pradesh|damoh,Madhya Pradesh,0.14804545137389424
+madhya pradesh|datia,Madhya Pradesh,-0.1877245575352452
+madhya pradesh|dewas,Madhya Pradesh,0.10156387091609065
+madhya pradesh|dhar,Madhya Pradesh,0.09757326603801272
+madhya pradesh|dindori,Madhya Pradesh,0.03407469689255406
+madhya pradesh|east nimar,Madhya Pradesh,0.08095503501974295
+madhya pradesh|guna,Madhya Pradesh,0.08324045239931757
+madhya pradesh|gwalior,Madhya Pradesh,-0.2144823497018192
+madhya pradesh|harda,Madhya Pradesh,0.10429199758553759
+madhya pradesh|hoshangabad,Madhya Pradesh,0.09303310481999442
+madhya pradesh|indore,Madhya Pradesh,0.06875586435244464
+madhya pradesh|jabalpur,Madhya Pradesh,0.11097150784550962
+madhya pradesh|jhabua,Madhya Pradesh,0.12560518908059567
+madhya pradesh|katni,Madhya Pradesh,0.030676942209151205
+madhya pradesh|mandla,Madhya Pradesh,0.041811985917435186
+madhya pradesh|mandsaur,Madhya Pradesh,0.14519455631588649
+madhya pradesh|morena,Madhya Pradesh,-0.23149550543733607
+madhya pradesh|narsimhapur,Madhya Pradesh,0.08473237713184048
+madhya pradesh|neemuch,Madhya Pradesh,0.12718826172893577
+madhya pradesh|panna,Madhya Pradesh,0.028404336032749222
+madhya pradesh|raisen,Madhya Pradesh,0.13751511118802198
+madhya pradesh|rajgarh,Madhya Pradesh,0.14039908535100987
+madhya pradesh|ratlam,Madhya Pradesh,0.22357777714209315
+madhya pradesh|rewa,Madhya Pradesh,-0.05484535123556434
+madhya pradesh|sagar,Madhya Pradesh,0.16306223199427178
+madhya pradesh|satna,Madhya Pradesh,-0.042656226153188447
+madhya pradesh|sehore,Madhya Pradesh,0.149564111548788
+madhya pradesh|seoni,Madhya Pradesh,-0.02201797124359233
+madhya pradesh|shahdol,Madhya Pradesh,-0.015319064072675487
+madhya pradesh|shajapur,Madhya Pradesh,0.1155799875774461
+madhya pradesh|sheopur,Madhya Pradesh,-0.09927580236501829
+madhya pradesh|shivpuri,Madhya Pradesh,-0.1167642825682927
+madhya pradesh|sidhi,Madhya Pradesh,-0.0024609349417817014
+madhya pradesh|singrauli,Madhya Pradesh,-0.0205847425266112
+madhya pradesh|tikamgarh,Madhya Pradesh,0.009999247339146656
+madhya pradesh|ujjain,Madhya Pradesh,0.13762670072847405
+madhya pradesh|umaria,Madhya Pradesh,-0.020199706374420933
+madhya pradesh|vidisha,Madhya Pradesh,0.19325868198664356
+madhya pradesh|west nimar,Madhya Pradesh,0.04490482912220387
+maharashtra|ahmadnagar,Maharashtra,0.0705538434310081
+maharashtra|akola,Maharashtra,-0.009067153460696909
+maharashtra|amravati,Maharashtra,-0.03732350426133158
+maharashtra|aurangabad,Maharashtra,0.01621483928362756
+maharashtra|bhandara,Maharashtra,-0.17197769541511065
+maharashtra|bid,Maharashtra,-0.1417976353101991
+maharashtra|buldana,Maharashtra,-0.039727359137351405
+maharashtra|chandrapur,Maharashtra,-0.07931002718309908
+maharashtra|dhule,Maharashtra,-0.04370667475852408
+maharashtra|garhchiroli,Maharashtra,-0.08471551463287565
+maharashtra|gondiya,Maharashtra,-0.1438586044096053
+maharashtra|hingoli,Maharashtra,-0.1560125579450288
+maharashtra|jalgaon,Maharashtra,-0.009774951030707964
+maharashtra|jalna,Maharashtra,-0.11740652165408816
+maharashtra|kolhapur,Maharashtra,0.059320830536478554
+maharashtra|latur,Maharashtra,-0.12259702573912598
+maharashtra|mumbai,Maharashtra,0.07088740472385494
+maharashtra|mumbai suburban,Maharashtra,0.058969418102133804
+maharashtra|nagpur,Maharashtra,-0.15502728526971726
+maharashtra|nanded,Maharashtra,-0.11624359803535046
+maharashtra|nandurbar,Maharashtra,-0.04541960512768332
+maharashtra|nashik,Maharashtra,0.022497237210645657
+maharashtra|osmanabad,Maharashtra,-0.02478743495648393
+maharashtra|parbhani,Maharashtra,-0.16871026247338258
+maharashtra|pune,Maharashtra,0.03746503702588642
+maharashtra|raigarh,Maharashtra,0.033994461580059636
+maharashtra|ratnagiri,Maharashtra,0.09844517834952288
+maharashtra|sangli,Maharashtra,0.08324086976186376
+maharashtra|satara,Maharashtra,-0.012071433049651673
+maharashtra|sindhudurg,Maharashtra,0.10145059264682296
+maharashtra|solapur,Maharashtra,0.06409517913616644
+maharashtra|thane,Maharashtra,0.03727805528600911
+maharashtra|wardha,Maharashtra,-0.09893973376321165
+maharashtra|washim,Maharashtra,-0.10546413939494283
+maharashtra|yavatmal,Maharashtra,-0.07542477654305724
+manipur|bishnupur,Manipur,0.06657686013470647
+manipur|chandel,Manipur,-0.10932042401837974
+manipur|churachandpur,Manipur,-0.09213847319097437
+manipur|imphal east,Manipur,0.03492825652865018
+manipur|imphal west,Manipur,-0.019500630116882425
+manipur|senapati,Manipur,-0.039225997227587996
+manipur|tamenglong,Manipur,0.05165553752103923
+manipur|thoubal,Manipur,0.05843015197025843
+manipur|ukhrul,Manipur,0.0002910773901913959
+meghalaya|east garo hills,Meghalaya,0.1557231178171925
+meghalaya|east khasi hills,Meghalaya,-0.06093329890027439
+meghalaya|jaintia hills,Meghalaya,-0.02284113680541906
+meghalaya|ri bhoi,Meghalaya,-0.11841602575836523
+meghalaya|south garo hills,Meghalaya,0.17208754022442033
+meghalaya|west garo hills,Meghalaya,0.32227863658800876
+meghalaya|west khasi hills,Meghalaya,-0.04860680086090865
+mizoram|aizawl,Mizoram,-0.20160219932198828
+mizoram|champhai,Mizoram,-0.19603424522003343
+mizoram|kolasib,Mizoram,-0.1275861815522276
+mizoram|lawangtlai,Mizoram,0.3299643250306298
+mizoram|lunglei,Mizoram,0.23056592933316986
+mizoram|mamit,Mizoram,-0.08806667471532773
+mizoram|saiha,Mizoram,0.1148892355853018
+mizoram|serchhip,Mizoram,-0.12130965957878088
+nagaland|dimapur,Nagaland,0.010376840501525441
+nagaland|kiphire,Nagaland,-0.15703161883259933
+nagaland|kohima,Nagaland,-0.095103855297478
+nagaland|longleng,Nagaland,-0.06038824279336079
+nagaland|mokokchung,Nagaland,-0.01630091724390094
+nagaland|mon,Nagaland,-0.11445264754079915
+nagaland|peren,Nagaland,0.013857972342357978
+nagaland|phek,Nagaland,-0.1668332153848388
+nagaland|tuensang,Nagaland,-0.14349769311114205
+nagaland|wokha,Nagaland,-0.018421790796858486
+nagaland|zunheboto,Nagaland,-0.14464560912886545
+odisha|anugul,Odisha,-0.5929934693764104
+odisha|balangir,Odisha,-0.40342810152454994
+odisha|baleshwar,Odisha,-0.3790289750864995
+odisha|bargarh,Odisha,-0.44152565604580796
+odisha|bauda,Odisha,-0.565346375701579
+odisha|bhadrak,Odisha,-0.4690773551487212
+odisha|cuttack,Odisha,-0.5354634035629631
+odisha|debagarh,Odisha,-0.5198346842489129
+odisha|dhenkanal,Odisha,-0.5141116698988741
+odisha|gajapati,Odisha,-0.1680964405389143
+odisha|ganjam,Odisha,-0.2609453815294233
+odisha|jagatsinghapur,Odisha,-0.5067699470339498
+odisha|jajapur,Odisha,-0.5135161337912826
+odisha|jharsuguda,Odisha,-0.36085880075463106
+odisha|kalahandi,Odisha,-0.37762449009681776
+odisha|kandhamal,Odisha,-0.4581621936705715
+odisha|kendrapara,Odisha,-0.5040622839642775
+odisha|kendujhar,Odisha,-0.5206059454428299
+odisha|khordha,Odisha,-0.49152804519401483
+odisha|koraput,Odisha,-0.11279097993869235
+odisha|malkangiri,Odisha,-0.09870866634070823
+odisha|mayurbhanj,Odisha,-0.3885756890900561
+odisha|nabarangapur,Odisha,-0.16894323751886098
+odisha|nayagarh,Odisha,-0.4943145856335214
+odisha|nuapada,Odisha,-0.28252435717250496
+odisha|puri,Odisha,-0.4392605728118826
+odisha|rayagada,Odisha,-0.27742024056460907
+odisha|sambalpur,Odisha,-0.521733188727452
+odisha|subarnapur,Odisha,-0.5303442133246793
+odisha|sundargarh,Odisha,-0.33651419173967223
+puducherry|karaikal,Puducherry,0.2080544821860176
+puducherry|mahe,Puducherry,-0.17965712716930538
+puducherry|puducherry,Puducherry,0.14717379108737783
+puducherry|yanam,Puducherry,-0.0023165231789960415
+punjab|amritsar,Punjab,-0.0426783802009111
+punjab|barnala,Punjab,-0.028559145949552278
+punjab|bathinda,Punjab,-0.2437787418245074
+punjab|faridkot,Punjab,-0.26919204369177724
+punjab|fatehgarh sahib,Punjab,0.093951111151076
+punjab|firozpur,Punjab,-0.24071855678655188
+punjab|gurdaspur,Punjab,0.1370490464956252
+punjab|hoshiarpur,Punjab,0.18761488003283425
+punjab|jalandhar,Punjab,0.11054562722893609
+punjab|kapurthala,Punjab,0.07681120590693302
+punjab|ludhiana,Punjab,0.12878332030718875
+punjab|mansa,Punjab,-0.13375433366556652
+punjab|moga,Punjab,-0.030260650790168445
+punjab|muktsar,Punjab,-0.2842389491925359
+punjab|patiala,Punjab,0.037109764441571644
+punjab|rupnagar,Punjab,0.1256161385888361
+punjab|sahibzada ajit singh nagar,Punjab,0.09435632377309695
+punjab|sangrur,Punjab,0.009400706538646648
+punjab|shahid bhagat singh nagar,Punjab,0.18687204780509592
+punjab|tarn taran,Punjab,-0.09741316534419873
+rajasthan|ajmer,Rajasthan,0.0853885924752111
+rajasthan|alwar,Rajasthan,-0.20885572626368964
+rajasthan|banswara,Rajasthan,0.17265326474946163
+rajasthan|baran,Rajasthan,0.02918343990318161
+rajasthan|barmer,Rajasthan,-0.05930018992877786
+rajasthan|bharatpur,Rajasthan,-0.16339902987573815
+rajasthan|bhilwara,Rajasthan,0.14182215436738135
+rajasthan|bikaner,Rajasthan,-0.057439883283376625
+rajasthan|bundi,Rajasthan,0.04659215002691148
+rajasthan|chittaurgarh,Rajasthan,0.1402344233090116
+rajasthan|churu,Rajasthan,-0.14178732659103924
+rajasthan|dausa,Rajasthan,-0.19304212838740653
+rajasthan|dhaulpur,Rajasthan,-0.26154467331136594
+rajasthan|dungarpur,Rajasthan,0.14596863375854444
+rajasthan|ganganagar,Rajasthan,-0.1293534896100074
+rajasthan|hanumangarh,Rajasthan,-0.1866180165462132
+rajasthan|jaipur,Rajasthan,-0.07529212015016803
+rajasthan|jaisalmer,Rajasthan,-0.11593094553567565
+rajasthan|jalor,Rajasthan,-0.024919381943351873
+rajasthan|jhalawar,Rajasthan,0.1027037621413022
+rajasthan|jhunjhunun,Rajasthan,-0.11369553700052729
+rajasthan|jodhpur,Rajasthan,0.08006128764561334
+rajasthan|karauli,Rajasthan,-0.2042563353168686
+rajasthan|kota,Rajasthan,0.05143410747910444
+rajasthan|nagaur,Rajasthan,0.22941520849312474
+rajasthan|pali,Rajasthan,0.08818653543790957
+rajasthan|pratapgarh,Rajasthan,0.20262832144734783
+rajasthan|rajsamand,Rajasthan,0.1257258687423218
+rajasthan|sawai madhopur,Rajasthan,-0.14896247480650168
+rajasthan|sikar,Rajasthan,-0.054125182213275815
+rajasthan|sirohi,Rajasthan,-0.01244466756817383
+rajasthan|tonk,Rajasthan,-0.007814783384012607
+rajasthan|udaipur,Rajasthan,0.1441797782644436
+sikkim|east,Sikkim,-0.0736864861323987
+sikkim|north,Sikkim,-0.3121410312833696
+sikkim|south,Sikkim,-0.08030774168060588
+sikkim|west,Sikkim,-0.10809661903060566
+tamil nadu|ariyalur,Tamil Nadu,0.12583494034146397
+tamil nadu|chennai,Tamil Nadu,0.005723466452265785
+tamil nadu|coimbatore,Tamil Nadu,-0.3921547056870356
+tamil nadu|cuddalore,Tamil Nadu,0.10305494686560446
+tamil nadu|dharmapuri,Tamil Nadu,-0.1331639601084118
+tamil nadu|dindigul,Tamil Nadu,-0.1702490795567701
+tamil nadu|erode,Tamil Nadu,-0.24121562177734962
+tamil nadu|kancheepuram,Tamil Nadu,-0.019751178074117772
+tamil nadu|kanniyakumari,Tamil Nadu,0.2685351182108452
+tamil nadu|karur,Tamil Nadu,-0.039069868324064776
+tamil nadu|krishnagiri,Tamil Nadu,-0.18833463957914692
+tamil nadu|madurai,Tamil Nadu,-0.12106730298296525
+tamil nadu|nagappattinam,Tamil Nadu,0.18904943397480975
+tamil nadu|namakkal,Tamil Nadu,-0.1105912007931409
+tamil nadu|perambalur,Tamil Nadu,0.016384825988331242
+tamil nadu|pudukkottai,Tamil Nadu,0.04711766020972252
+tamil nadu|ramanathapuram,Tamil Nadu,0.3385265776303942
+tamil nadu|salem,Tamil Nadu,-0.15457959272475386
+tamil nadu|sivaganga,Tamil Nadu,0.08210396277771509
+tamil nadu|thanjavur,Tamil Nadu,0.13052849777993217
+tamil nadu|the nilgiris,Tamil Nadu,-0.3670395547441446
+tamil nadu|theni,Tamil Nadu,-0.2520869343729927
+tamil nadu|thiruvallur,Tamil Nadu,-0.05319851949653321
+tamil nadu|thiruvarur,Tamil Nadu,0.16771841102333682
+tamil nadu|thoothukkudi,Tamil Nadu,0.22456162008316508
+tamil nadu|tiruchirappalli,Tamil Nadu,-0.004189101645453094
+tamil nadu|tirunelveli,Tamil Nadu,-0.0339160523663978
+tamil nadu|tiruppur,Tamil Nadu,-0.26213415770642734
+tamil nadu|tiruvannamalai,Tamil Nadu,0.01171177450014866
+tamil nadu|vellore,Tamil Nadu,-0.08584812195253189
+tamil nadu|viluppuram,Tamil Nadu,0.03868739585196117
+tamil nadu|virudunagar,Tamil Nadu,-0.12591971301505436
+tripura|dhalai,Tripura,0.05322702063196351
+tripura|north tripura,Tripura,-0.06100922192012053
+tripura|south tripura,Tripura,0.2721387345473219
+tripura|west tripura,Tripura,0.17231108748482082
+uttar pradesh|agra,Uttar Pradesh,-0.2335584016260785
+uttar pradesh|aligarh,Uttar Pradesh,-0.08346399723521292
+uttar pradesh|allahabad,Uttar Pradesh,-0.15067291295577293
+uttar pradesh|ambedkar nagar,Uttar Pradesh,-0.45029242017800697
+uttar pradesh|auraiya,Uttar Pradesh,-0.33456677832191817
+uttar pradesh|azamgarh,Uttar Pradesh,-0.39107049697240803
+uttar pradesh|baghpat,Uttar Pradesh,-0.17862846208032002
+uttar pradesh|bahraich,Uttar Pradesh,-0.4945740263236807
+uttar pradesh|ballia,Uttar Pradesh,-0.32830712407691054
+uttar pradesh|balrampur,Uttar Pradesh,-0.48539599422803226
+uttar pradesh|banda,Uttar Pradesh,-0.16213130845835616
+uttar pradesh|bara banki,Uttar Pradesh,-0.42827359428242995
+uttar pradesh|bareilly,Uttar Pradesh,-0.18221870631487702
+uttar pradesh|basti,Uttar Pradesh,-0.4197355419494841
+uttar pradesh|bijnor,Uttar Pradesh,-0.04903986677769619
+uttar pradesh|budaun,Uttar Pradesh,-0.13360598971797624
+uttar pradesh|bulandshahr,Uttar Pradesh,-0.09851317886426561
+uttar pradesh|chandauli,Uttar Pradesh,-0.10939122418644515
+uttar pradesh|chitrakoot,Uttar Pradesh,-0.1486623269781935
+uttar pradesh|deoria,Uttar Pradesh,-0.3686424346833799
+uttar pradesh|etah,Uttar Pradesh,-0.16156671806214482
+uttar pradesh|etawah,Uttar Pradesh,-0.2774598317668601
+uttar pradesh|faizabad,Uttar Pradesh,-0.43245644596474686
+uttar pradesh|farrukhabad,Uttar Pradesh,-0.171089782368655
+uttar pradesh|fatehpur,Uttar Pradesh,-0.2163055850082855
+uttar pradesh|firozabad,Uttar Pradesh,-0.21488647493419535
+uttar pradesh|gautam buddha nagar,Uttar Pradesh,-0.1643679636487705
+uttar pradesh|ghaziabad,Uttar Pradesh,-0.14780534897378014
+uttar pradesh|ghazipur,Uttar Pradesh,-0.2805911144807784
+uttar pradesh|gonda,Uttar Pradesh,-0.4401217670882742
+uttar pradesh|gorakhpur,Uttar Pradesh,-0.39351183140978224
+uttar pradesh|hamirpur,Uttar Pradesh,-0.1463208946284022
+uttar pradesh|hardoi,Uttar Pradesh,-0.2661362212134416
+uttar pradesh|jalaun,Uttar Pradesh,-0.23235521615684276
+uttar pradesh|jaunpur,Uttar Pradesh,-0.27613581799302334
+uttar pradesh|jhansi,Uttar Pradesh,-0.12444713145528498
+uttar pradesh|jyotiba phule nagar,Uttar Pradesh,-0.048321185227352986
+uttar pradesh|kannauj,Uttar Pradesh,-0.2660369682699079
+uttar pradesh|kanpur dehat,Uttar Pradesh,-0.3015798885143231
+uttar pradesh|kanpur nagar,Uttar Pradesh,-0.28332493793324537
+uttar pradesh|kansiram nagar,Uttar Pradesh,-0.1567945988256129
+uttar pradesh|kaushambi,Uttar Pradesh,-0.21704097526190122
+uttar pradesh|kheri,Uttar Pradesh,-0.4051237666865977
+uttar pradesh|kushinagar,Uttar Pradesh,-0.33502238585544697
+uttar pradesh|lalitpur,Uttar Pradesh,0.06331569522021854
+uttar pradesh|lucknow,Uttar Pradesh,-0.3790855662949331
+uttar pradesh|mahamaya nagar,Uttar Pradesh,-0.06737239550126099
+uttar pradesh|maharajganj,Uttar Pradesh,-0.3252078280361661
+uttar pradesh|mahoba,Uttar Pradesh,-0.06495729820436227
+uttar pradesh|mainpuri,Uttar Pradesh,-0.23440235598168024
+uttar pradesh|mathura,Uttar Pradesh,-0.10006649875978316
+uttar pradesh|mau,Uttar Pradesh,-0.35221409939829373
+uttar pradesh|meerut,Uttar Pradesh,-0.1410662959588723
+uttar pradesh|mirzapur,Uttar Pradesh,-0.015353367255651559
+uttar pradesh|moradabad,Uttar Pradesh,-0.04041151329178755
+uttar pradesh|muzaffarnagar,Uttar Pradesh,-0.05618455813052935
+uttar pradesh|pilibhit,Uttar Pradesh,-0.29177907084058763
+uttar pradesh|pratapgarh,Uttar Pradesh,-0.3061813331145055
+uttar pradesh|rae bareli,Uttar Pradesh,-0.2666096386067345
+uttar pradesh|rampur,Uttar Pradesh,-0.06120699374497862
+uttar pradesh|saharanpur,Uttar Pradesh,0.0230776191352984
+uttar pradesh|sant kabir nagar,Uttar Pradesh,-0.40214967118640255
+uttar pradesh|sant ravi das nagar bhadohi,Uttar Pradesh,-0.09357452916228705
+uttar pradesh|shahjahanpur,Uttar Pradesh,-0.24818979098842273
+uttar pradesh|shrawasti,Uttar Pradesh,-0.454694032298221
+uttar pradesh|siddharth nagar,Uttar Pradesh,-0.41766603564990645
+uttar pradesh|sitapur,Uttar Pradesh,-0.4446168269462716
+uttar pradesh|sonbhadra,Uttar Pradesh,-0.04388002518202016
+uttar pradesh|sultanpur,Uttar Pradesh,-0.37880052903506434
+uttar pradesh|unnao,Uttar Pradesh,-0.24854873839173397
+uttar pradesh|varanasi,Uttar Pradesh,-0.06009570692345972
+uttarakhand|almora,Uttarakhand,0.08102925152419974
+uttarakhand|bageshwar,Uttarakhand,0.0017827463237733373
+uttarakhand|chamoli,Uttarakhand,0.11857977663668046
+uttarakhand|champawat,Uttarakhand,-0.045337366492342955
+uttarakhand|dehradun,Uttarakhand,0.016217231661625975
+uttarakhand|garhwal,Uttarakhand,0.03616676331823707
+uttarakhand|hardwar,Uttarakhand,0.009473784598848645
+uttarakhand|nainital,Uttarakhand,-0.022482999181290535
+uttarakhand|pithoragarh,Uttarakhand,-0.10073234346482643
+uttarakhand|rudraprayag,Uttarakhand,0.12259209213045887
+uttarakhand|tehri garhwal,Uttarakhand,0.046786693356558565
+uttarakhand|udham singh nagar,Uttarakhand,-0.14451957111246888
+uttarakhand|uttarkashi,Uttarakhand,0.1067115979957088
+west bengal|bankura,West Bengal,-0.1467455635010658
+west bengal|barddhaman,West Bengal,-0.0318690052874205
+west bengal|birbhum,West Bengal,0.04163362424377545
+west bengal|dakshin dinajpur,West Bengal,0.41873630333084266
+west bengal|darjiling,West Bengal,0.10496256980096708
+west bengal|haora,West Bengal,-0.05391040959773484
+west bengal|hugli,West Bengal,-0.010847292498202153
+west bengal|jalpaiguri,West Bengal,0.30299432642979673
+west bengal|koch bihar,West Bengal,0.5010406299434388
+west bengal|kolkata,West Bengal,-0.06672232409493778
+west bengal|maldah,West Bengal,0.42756066933952724
+west bengal|murshidabad,West Bengal,0.15383944710672726
+west bengal|nadia,West Bengal,0.11636903208418821
+west bengal|north 24 parganas,West Bengal,0.004372824008136247
+west bengal|pashchim medinipur,West Bengal,-0.2277501611040581
+west bengal|purba medinipur,West Bengal,-0.18010224442073242
+west bengal|puruliya,West Bengal,-0.1535751023636718
+west bengal|south 24 parganas,West Bengal,-0.06257684655929036
+west bengal|uttar dinajpur,West Bengal,0.5042560808116401

@@ -1,0 +1,8 @@
+First model (A),Second model (B),A better in (% of months),RMSE change (%),95% low (%),95% high (%),Verdict
+GNN (district graph),Ridge,44,1.1,-0.8,3.2,no clear difference
+GNN (district graph),GNN (no neighbours),53,-0.4,-0.9,0.2,no clear difference
+GNN (district graph),LSTM,49,0.8,-0.8,2.5,no clear difference
+LSTM,Ridge,45,0.3,-0.7,1.5,no clear difference
+GNN (no neighbours),Ridge,38,1.5,-0.3,3.4,no clear difference
+XGBoost,Ridge,51,0.0,-1.7,1.7,no clear difference
+Ridge,Persistence,100,-14.5,-16.6,-12.4,A better (significant)

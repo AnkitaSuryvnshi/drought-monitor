@@ -1,0 +1,6 @@
+torch
+geopandas
+shapely
+pyogrio
+streamlit
+plotly
