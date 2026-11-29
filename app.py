@@ -1,13 +1,16 @@
-"""India Drought Monitor, mission-control edition.   Run:  streamlit run app.py
-One idea per screen: India now / My district / Forecast / What if? / Can we trust it? / How it works.
+"""India Drought Monitor, "Monsoon Sunrise" edition.   Run:  streamlit run app.py
+Bright colour, one idea per screen, and a chart type chosen to fit each question:
+ gauge + timeline (district), donut + stacked bars + stacked area (India), range chart (forecast),
+ response curve (what-if), skill bars + bubble reliability chart (trust), pipeline steps (method).
 Reads the CSV files the pipeline scripts write into data/ (missing optional files are skipped).
-Previous versions: app_v2_backup.py (light theme, tabs) and app_classic.py."""
+Earlier versions: app_v3_dark_backup.py, app_v2_backup.py, app_classic.py."""
 import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 import streamlit as st
 import dashboard_utils as du
 import scenario_utils as su
@@ -15,89 +18,101 @@ from district_keys import add_district_id
 
 DATA = Path("data")
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-st.set_page_config(page_title="India Drought Monitor", page_icon="🛰️", layout="wide",
+st.set_page_config(page_title="India Drought Monitor", page_icon="🌦️", layout="wide",
                    initial_sidebar_state="collapsed")
 
-# ------------------------------------------------------------------ look and feel
-BG, PANEL, EDGE = "#070B14", "#0F1626", "rgba(120,190,255,0.16)"
-TEXT, MUTED = "#E6EEF8", "#8A9BB4"
-CYAN, AMBER, FIRE, VIOLET, MINT = "#35E0FF", "#FFB547", "#FF5A36", "#A78BFA", "#34D399"
-# dry (fire) -> normal (dark slate) -> wet (cyan-blue)
-DIVERGING = [[0.0, "#FF3B1F"], [0.2, "#FF7A29"], [0.4, "#F5B546"], [0.5, "#222E47"],
-             [0.62, "#2A6FB8"], [0.8, "#38A9F2"], [1.0, "#8FE9FF"]]
-SEQUENTIAL = [[0.0, "#16223C"], [0.3, "#6B3F8F"], [0.6, "#FF9F1C"], [1.0, "#FF3B1F"]]
-LEGEND = [("Extreme drought", "#FF3B1F"), ("Severe drought", "#FF7A29"), ("Moderate drought", "#F5B546"),
-          ("Near normal", "#222E47"), ("Wet", "#38A9F2")]
-COLORWAY = [CYAN, AMBER, VIOLET, MINT, "#F472B6", "#94A3B8"]
+# ------------------------------------------------------------------ colours
+INK, PAPER, MUTED, LINE = "#1B1F3B", "#FFF9F2", "#6B7090", "#E9E4F5"
+INDIGO, VIOLET, MAGENTA, CORAL, TEAL, AMBER, SKY = "#4F46E5", "#7C3AED", "#D946EF", "#FF6B6B", "#14B8A6", "#F59E0B", "#38BDF8"
+CATS = {"Extreme drought": "#991B1B", "Severe drought": "#EA580C", "Moderate drought": "#FBBF24",
+        "Near normal": "#A7F3D0", "Wet": "#3B82F6", "No data": "#E5E7EB"}
+CAT5 = ["Extreme drought", "Severe drought", "Moderate drought", "Near normal", "Wet"]
+DROUGHT_CATS = CAT5[:3]
+# dry (deep red) -> normal (cream) -> wet (indigo)
+DIVERGING = [[0.0, "#991B1B"], [0.2, "#EA580C"], [0.4, "#FBBF24"], [0.5, "#FEF9E7"],
+             [0.62, "#7DD3FC"], [0.8, "#3B82F6"], [1.0, "#4338CA"]]
+SEQUENTIAL = [[0.0, "#F5F3FF"], [0.35, "#C4B5FD"], [0.65, "#F472B6"], [1.0, "#DC2626"]]
+COLORWAY = [INDIGO, CORAL, TEAL, AMBER, MAGENTA, SKY]
 PAGES = ["India now", "My district", "Forecast", "What if?", "Can we trust it?", "How it works"]
 
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap');
-html, body, .stApp, [data-testid="stMarkdownContainer"] { font-family: 'Inter', system-ui, 'Segoe UI', sans-serif; color: __TEXT__; }
-.stApp { background: radial-gradient(1200px 600px at 85% -10%, rgba(53,224,255,0.10), transparent 60%),
-                     radial-gradient(900px 500px at -10% 10%, rgba(255,90,54,0.08), transparent 55%), __BG__; }
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+html, body, .stApp, [data-testid="stMarkdownContainer"] { font-family: 'Inter', system-ui, 'Segoe UI', sans-serif; color: __INK__; }
+.stApp { background: radial-gradient(900px 480px at 100% -5%, rgba(217,70,239,0.14), transparent 60%),
+                     radial-gradient(900px 520px at -5% 8%, rgba(56,189,248,0.18), transparent 60%), __PAPER__; }
 [data-testid="stHeader"] { background: transparent; }
 #MainMenu, footer { visibility: hidden; }
-.block-container { padding-top: 1.6rem; padding-bottom: 4rem; max-width: 1240px; }
-h1, h2, h3, h4 { font-family: 'Space Grotesk', 'Inter', sans-serif !important; color: __TEXT__; letter-spacing: -0.01em;
+.block-container { padding-top: 1.4rem; padding-bottom: 4rem; max-width: 1260px; }
+h1, h2, h3, h4 { font-family: 'Outfit', 'Inter', sans-serif !important; color: __INK__; letter-spacing: -0.01em;
                  line-height: 1.25 !important; padding: 0.25rem 0 0.4rem 0 !important; overflow-wrap: anywhere; }
-h3 { font-size: 1.35rem !important; margin-top: 1.2rem; }
+h3 { font-size: 1.4rem !important; margin-top: 1.1rem; }
 .stMarkdown p, [data-testid="stCaptionContainer"] { line-height: 1.55; }
 
+/* bordered panels hold the charts */
+div[data-testid="stVerticalBlockBorderWrapper"] { background: #FFFFFF; border: 1px solid __LINE__ !important; border-radius: 22px !important;
+        box-shadow: 0 10px 30px rgba(79,70,229,0.08); padding: 0.4rem 0.6rem; }
+
 /* top bar + navigation pills */
-.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: 0.04em; }
-.logo b { color: __CYAN__; }
-.live { font-size: 0.82rem; color: __MUTED__; display: flex; align-items: center; gap: 8px; }
-.live i { width: 8px; height: 8px; border-radius: 50%; background: __MINT__; box-shadow: 0 0 10px __MINT__; display: inline-block; }
+.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.logo { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.25rem; }
+.logo span { background: linear-gradient(90deg, __INDIGO__, __MAGENTA__, __CORAL__); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.live { font-size: 0.84rem; color: __MUTED__; background: #FFFFFF; border: 1px solid __LINE__; border-radius: 999px; padding: 5px 14px; }
+.live i { width: 8px; height: 8px; border-radius: 50%; background: __TEAL__; display: inline-block; margin-right: 8px; }
 div[role="radiogroup"] { gap: 8px; flex-wrap: wrap; }
-div[role="radiogroup"] > label { background: rgba(255,255,255,0.04); border: 1px solid __EDGE__; border-radius: 999px;
-                                  padding: 6px 18px; cursor: pointer; transition: all .15s; }
-div[role="radiogroup"] > label:hover { border-color: __CYAN__; }
+div[role="radiogroup"] > label { background: #FFFFFF; border: 1px solid __LINE__; border-radius: 999px; padding: 6px 18px; cursor: pointer; transition: all .15s; }
+div[role="radiogroup"] > label:hover { border-color: __INDIGO__; transform: translateY(-1px); }
 div[role="radiogroup"] > label > div:first-child { display: none; }
 div[role="radiogroup"] > label p { font-weight: 600; font-size: 0.95rem; color: __MUTED__; margin: 0; }
-div[role="radiogroup"] > label:has(input:checked) { background: rgba(53,224,255,0.14); border-color: __CYAN__;
-                                                    box-shadow: 0 0 18px rgba(53,224,255,0.25); }
+div[role="radiogroup"] > label:has(input:checked) { background: linear-gradient(90deg, __INDIGO__, __VIOLET__ 55%, __MAGENTA__); border-color: transparent;
+        box-shadow: 0 8px 20px rgba(124,58,237,0.30); }
 div[role="radiogroup"] > label:has(input:checked) p { color: #FFFFFF; }
 
 /* hero */
-.hero { border: 1px solid __EDGE__; border-radius: 22px; padding: 30px 36px 22px; margin: 14px 0 22px;
-        background: linear-gradient(135deg, rgba(53,224,255,0.07), rgba(255,90,54,0.05)), __PANEL__; }
-.eyebrow { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: __CYAN__; margin-bottom: 10px; }
-.hero h1 { font-weight: 700; font-size: 2.5rem; line-height: 1.12; margin: 0 0 10px 0; padding: 0; max-width: 26ch; }
-.hero h1 b { color: __AMBER__; }
-.hero p.lead { font-size: 1.08rem; color: #B7C5DA; max-width: 70ch; margin: 0; }
-.stripes { display: flex; height: 54px; border-radius: 10px; overflow: hidden; margin-top: 22px; }
+.hero { border-radius: 26px; padding: 32px 38px 24px; margin: 14px 0 22px; color: #FFFFFF;
+        background: linear-gradient(120deg, #3B2BC9 0%, #7C3AED 45%, #E0457B 80%, #FF8A5B 100%); box-shadow: 0 18px 40px rgba(124,58,237,0.28); }
+.eyebrow { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-bottom: 10px; }
+.hero h1 { font-weight: 700; font-size: 2.6rem; line-height: 1.12; margin: 0 0 10px 0; padding: 0; max-width: 26ch; color: #FFFFFF !important; }
+.hero h1 b { color: #FFE08A; }
+.hero p.lead { font-size: 1.08rem; color: rgba(255,255,255,0.9); max-width: 70ch; margin: 0; }
+.stripes { display: flex; height: 54px; border-radius: 12px; overflow: hidden; margin-top: 22px; box-shadow: 0 0 0 3px rgba(255,255,255,0.35); }
 .stripes i { flex: 1; display: block; }
-.stripes i.now { box-shadow: 0 0 0 2px #FFFFFF inset; }
+.stripes i.now { box-shadow: 0 0 0 2px #1B1F3B inset; }
 .axis { position: relative; height: 22px; margin-top: 6px; }
-.axis span { position: absolute; font-size: 0.78rem; color: __MUTED__; transform: translateX(-50%); }
-.cap { font-size: 0.86rem; color: __MUTED__; margin-top: 2px; }
+.axis span { position: absolute; font-size: 0.78rem; color: rgba(255,255,255,0.85); transform: translateX(-50%); }
+.cap { font-size: 0.86rem; color: rgba(255,255,255,0.85); margin-top: 2px; }
 
 /* cards */
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 6px 0 20px; }
-.kpi { background: __PANEL__; border: 1px solid __EDGE__; border-radius: 16px; padding: 16px 18px 14px; }
-.kpi .kl { font-size: 0.82rem; color: __MUTED__; text-transform: uppercase; letter-spacing: 0.08em; }
-.kpi .kv { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 2rem; line-height: 1.2; margin-top: 6px; overflow-wrap: anywhere; }
+.kpi { background: #FFFFFF; border: 1px solid __LINE__; border-top: 5px solid __INDIGO__; border-radius: 18px; padding: 14px 18px 14px; box-shadow: 0 8px 22px rgba(79,70,229,0.07); }
+.kpi.warn { border-top-color: __AMBER__; } .kpi.bad { border-top-color: __CORAL__; } .kpi.good { border-top-color: __TEAL__; } .kpi.cool { border-top-color: __SKY__; } .kpi.pop { border-top-color: __MAGENTA__; }
+.kpi .kl { font-size: 0.8rem; color: __MUTED__; text-transform: uppercase; letter-spacing: 0.08em; }
+.kpi .kv { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 2.1rem; line-height: 1.2; margin-top: 6px; overflow-wrap: anywhere; }
 .kpi .ks { font-size: 0.86rem; color: __MUTED__; margin-top: 4px; }
-.kpi.warn .kv { color: __AMBER__; } .kpi.bad .kv { color: __FIRE__; } .kpi.good .kv { color: __MINT__; } .kpi.cool .kv { color: __CYAN__; }
-.say { border: 1px solid __EDGE__; border-left: 3px solid __CYAN__; background: rgba(53,224,255,0.05); border-radius: 0 14px 14px 0;
-       padding: 12px 18px; margin: 4px 0 18px; font-size: 1.04rem; line-height: 1.5; color: #D5E1F2; }
-.say.warn { border-left-color: __AMBER__; background: rgba(255,181,71,0.06); }
-.card { background: __PANEL__; border: 1px solid __EDGE__; border-radius: 16px; padding: 18px 20px; height: 100%; }
-.card h4 { margin: 0 0 6px 0 !important; padding: 0 !important; font-size: 1.1rem !important; }
-.card p { color: #B7C5DA; margin: 0; font-size: 0.97rem; }
+.say { border-radius: 16px; padding: 13px 18px; margin: 4px 0 18px; font-size: 1.04rem; line-height: 1.5;
+       background: linear-gradient(90deg, rgba(79,70,229,0.10), rgba(217,70,239,0.07)); border: 1px solid rgba(79,70,229,0.18); }
+.say.warn { background: linear-gradient(90deg, rgba(245,158,11,0.16), rgba(255,107,107,0.10)); border-color: rgba(245,158,11,0.35); }
+.card { background: #FFFFFF; border: 1px solid __LINE__; border-radius: 18px; padding: 18px 20px; height: 100%; box-shadow: 0 8px 22px rgba(79,70,229,0.07); }
+.card h4 { margin: 0 0 6px 0 !important; padding: 0 !important; font-size: 1.12rem !important; }
+.card p { color: #4B5072; margin: 0; font-size: 0.97rem; }
+.card .ico { font-size: 1.6rem; margin-bottom: 4px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 8px 0 18px; }
-.chart-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.02rem; margin: 10px 0 2px; }
-.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.85rem; color: __MUTED__; margin: 2px 0 8px; }
-.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(255,255,255,0.2); }
-[data-testid="stExpander"] { border: 1px solid __EDGE__; border-radius: 14px; background: rgba(255,255,255,0.02); }
-[data-testid="stAlert"] { border-radius: 12px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 8px 0 20px; }
+.step { position: relative; color: #FFFFFF; border-radius: 18px; padding: 16px 18px; min-height: 120px; }
+.step b { display: block; font-family: 'Outfit', sans-serif; font-size: 1.1rem; margin-bottom: 4px; }
+.step span { font-size: 0.9rem; opacity: 0.95; }
+.s1 { background: linear-gradient(135deg, #4F46E5, #7C3AED); } .s2 { background: linear-gradient(135deg, #7C3AED, #D946EF); }
+.s3 { background: linear-gradient(135deg, #D946EF, #FF6B6B); } .s4 { background: linear-gradient(135deg, #FF6B6B, #F59E0B); }
+.s5 { background: linear-gradient(135deg, #14B8A6, #38BDF8); }
+.chart-title { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1.08rem; margin: 6px 0 0; }
+.chart-sub { font-size: 0.86rem; color: __MUTED__; margin: 0 0 4px; }
+[data-testid="stExpander"] { border: 1px solid __LINE__; border-radius: 16px; background: #FFFFFF; }
+[data-testid="stAlert"] { border-radius: 14px; }
 </style>
 """
-for _k, _v in {"__BG__": BG, "__PANEL__": PANEL, "__EDGE__": EDGE, "__TEXT__": TEXT, "__MUTED__": MUTED,
-               "__CYAN__": CYAN, "__AMBER__": AMBER, "__FIRE__": FIRE, "__MINT__": MINT}.items():
+for _k, _v in {"__INK__": INK, "__PAPER__": PAPER, "__MUTED__": MUTED, "__LINE__": LINE, "__INDIGO__": INDIGO,
+               "__VIOLET__": VIOLET, "__MAGENTA__": MAGENTA, "__CORAL__": CORAL, "__TEAL__": TEAL,
+               "__AMBER__": AMBER, "__SKY__": SKY}.items():
     CSS = CSS.replace(_k, _v)
 st.markdown(CSS, unsafe_allow_html=True)
 
@@ -119,11 +134,11 @@ def scale_color(pos, scale=DIVERGING):
 
 
 def show(fig, height=None, **layout):
-    """Apply the shared dark chart style, then draw. Works on old and new Streamlit versions."""
+    """Apply the shared chart style, then draw. Works on old and new Streamlit versions."""
     fig.update_layout(
-        font=dict(family="Inter, system-ui, sans-serif", size=13, color=TEXT),
+        font=dict(family="Inter, system-ui, sans-serif", size=13, color=INK),
         colorway=COLORWAY, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        hoverlabel=dict(bgcolor="#16223C", bordercolor=CYAN, font=dict(color="#FFFFFF", family="Inter, sans-serif")),
+        hoverlabel=dict(bgcolor=INK, bordercolor=INK, font=dict(color="#FFFFFF", family="Inter, sans-serif")),
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, title_text=""))
     if height:
         fig.update_layout(height=height)
@@ -132,16 +147,23 @@ def show(fig, height=None, **layout):
     n_legend = sum(1 for t in fig.data if getattr(t, "showlegend", None) is not False)
     if n_legend > 1:
         fig.update_layout(margin=dict(t=max(fig.layout.margin.t or 0, 50)))
-    fig.update_xaxes(gridcolor="rgba(255,255,255,0.07)", zerolinecolor="rgba(255,255,255,0.15)", linecolor="rgba(255,255,255,0.15)")
-    fig.update_yaxes(gridcolor="rgba(255,255,255,0.07)", zerolinecolor="rgba(255,255,255,0.15)", linecolor="rgba(255,255,255,0.15)")
+    fig.update_xaxes(gridcolor="#EEE9F8", zerolinecolor="#D9D2EE", linecolor="#D9D2EE")
+    fig.update_yaxes(gridcolor="#EEE9F8", zerolinecolor="#D9D2EE", linecolor="#D9D2EE")
     try:
         st.plotly_chart(fig, width="stretch")
     except TypeError:
         st.plotly_chart(fig, use_container_width=True)
 
 
+def panel():
+    """A white rounded card around a chart (falls back to a plain container on old Streamlit)."""
+    try:
+        return st.container(border=True)
+    except TypeError:
+        return st.container()
+
+
 def say(text, kind=""):
-    """One-sentence talking point shown at the top of a screen or under a chart."""
     st.markdown(f'<div class="say {kind}">{text}</div>', unsafe_allow_html=True)
 
 
@@ -152,13 +174,9 @@ def kpis(items):
     st.markdown(f'<div class="kpis">{html}</div>', unsafe_allow_html=True)
 
 
-def chart_title(text):
-    st.markdown(f'<div class="chart-title">{text}</div>', unsafe_allow_html=True)
-
-
-def legend():
-    st.markdown('<div class="legend">' + "".join(f'<span><i style="background:{c}"></i>{n}</span>' for n, c in LEGEND)
-                + '<span>Below -1.0 counts as drought; lower is drier.</span></div>', unsafe_allow_html=True)
+def chart_title(text, sub=""):
+    st.markdown(f'<div class="chart-title">{text}</div>' + (f'<div class="chart-sub">{sub}</div>' if sub else ""),
+                unsafe_allow_html=True)
 
 
 # ------------------------------------------------------------------ data loading
@@ -191,6 +209,16 @@ def district_stats(index):
 
 
 @st.cache_data
+def category_trend(index):
+    """Share (%) of districts in each category for every month."""
+    d = load_composite()
+    cat = pd.Series(du.classify(d[index]), index=d.index, name="category")
+    tr = pd.crosstab(d["date"], cat).reindex(columns=CAT5, fill_value=0)
+    tr = tr.loc[tr.sum(axis=1) > 0]
+    return tr.div(tr.sum(axis=1), axis=0) * 100
+
+
+@st.cache_data
 def load_rain():
     p = DATA / "rainfall_district_clean_ALLINDIA.csv"
     return add_district_id(pd.read_csv(p)) if p.exists() else None
@@ -199,6 +227,47 @@ def load_rain():
 @st.cache_data
 def gamma_table(target_month):
     return su.fit_gamma_table(load_rain(), target_month)
+
+
+def to_csv_bytes(df):
+    return df.to_csv(index=False).encode("utf-8")
+
+
+# ------------------------------------------------------------------ maps
+def _geo_style(fig, height):
+    fig.update_geos(fitbounds="locations", visible=False, bgcolor="rgba(0,0,0,0)")
+    fig.update_traces(marker_line_width=0.3, marker_line_color="#FFFFFF", selector=dict(type="choropleth"))
+    show(fig, height=height, margin=dict(l=0, r=0, t=0, b=0))
+
+
+def draw_map(data, color, scale, rng=None, label=None, hover=None, height=600):
+    """Continuous colour map (index values, chances)."""
+    gj = load_geojson()
+    if gj is None:
+        st.info("Run `python build_graph.py` once to create data/districts_simplified.geojson and show the map.")
+        return
+    fig = px.choropleth(data, geojson=gj, locations="district_id", featureidkey="properties.district_id",
+                        color=color, color_continuous_scale=scale, range_color=rng,
+                        hover_name="district", hover_data=hover or {}, labels={color: label or color})
+    fig.update_layout(coloraxis_colorbar=dict(thickness=12, len=0.55, title=dict(text=label or color),
+                                              outlinewidth=0, tickfont=dict(size=11)))
+    _geo_style(fig, height)
+    on_map = {f["properties"]["district_id"] for f in gj["features"]}
+    missing = len(set(data["district_id"]) - on_map)
+    if missing:
+        st.caption(f"{missing} districts could not be drawn because their names do not match the shapefile.")
+
+
+def draw_cat_map(data, value_col, height=620):
+    """Five-colour category map: easier to read than a gradient."""
+    gj = load_geojson()
+    if gj is None:
+        st.info("Run `python build_graph.py` once to create data/districts_simplified.geojson and show the map.")
+        return
+    fig = px.choropleth(data, geojson=gj, locations="district_id", featureidkey="properties.district_id",
+                        color="category", color_discrete_map=CATS, category_orders={"category": CAT5 + ["No data"]},
+                        hover_name="district", hover_data={"state": True, value_col: ":.2f", "district_id": False, "category": False})
+    _geo_style(fig, height)
 
 
 def timelapse(view, index, y0, y1):
@@ -220,8 +289,8 @@ def timelapse(view, index, y0, y1):
     base = go.Choropleth(geojson=gj, locations=ids, z=pv.iloc[0].tolist(), featureidkey="properties.district_id",
                          colorscale=DIVERGING, zmin=-2.5, zmax=2.5, text=names,
                          hovertemplate="%{text}<br>" + index + ": %{z:.2f}<extra></extra>",
-                         marker_line_width=0.3, marker_line_color="#070B14",
-                         colorbar=dict(thickness=10, len=0.5, title=dict(text=index), outlinewidth=0))
+                         marker_line_width=0.3, marker_line_color="#FFFFFF",
+                         colorbar=dict(thickness=12, len=0.5, title=dict(text=index), outlinewidth=0))
     frames = [go.Frame(data=[go.Choropleth(z=pv.iloc[i].tolist())], name=labels[i]) for i in range(len(pv))]
     fig = go.Figure(data=[base], frames=frames)
     fig.update_geos(fitbounds="locations", visible=False, bgcolor="rgba(0,0,0,0)")
@@ -229,39 +298,27 @@ def timelapse(view, index, y0, y1):
     stop = dict(frame=dict(duration=0, redraw=False), mode="immediate", transition=dict(duration=0))
     fig.update_layout(
         updatemenus=[dict(type="buttons", direction="left", x=0.0, y=0.0, xanchor="left", yanchor="top",
-                          pad=dict(t=34, r=8), bgcolor="#16223C", bordercolor=CYAN, font=dict(color="#FFFFFF"),
+                          pad=dict(t=34, r=8), bgcolor="#FFFFFF", bordercolor=INDIGO, font=dict(color=INDIGO),
                           buttons=[dict(label="Play", method="animate", args=[None, play]),
                                    dict(label="Pause", method="animate", args=[[None], stop])])],
         sliders=[dict(active=0, x=0.16, len=0.84, y=0, yanchor="top", pad=dict(t=30, b=0), ticklen=0, minorticklen=0,
-                      bgcolor="#16223C", bordercolor="rgba(0,0,0,0)", tickcolor="rgba(0,0,0,0)",
+                      bgcolor="#E9E4F5", bordercolor="rgba(0,0,0,0)", tickcolor="rgba(0,0,0,0)",
                       font=dict(color="rgba(0,0,0,0)", size=1),
-                      currentvalue=dict(prefix="", font=dict(size=16, color=TEXT), xanchor="left", offset=10),
+                      currentvalue=dict(prefix="", font=dict(size=16, color=INK), xanchor="left", offset=10),
                       steps=[dict(method="animate", label=lab, args=[[lab], dict(mode="immediate",
                               frame=dict(duration=0, redraw=True), transition=dict(duration=0))]) for lab in labels])])
     show(fig, height=700, margin=dict(l=0, r=0, t=0, b=110))
 
 
-def to_csv_bytes(df):
-    return df.to_csv(index=False).encode("utf-8")
-
-
-def draw_map(data, color, scale, rng=None, label=None, hover=None, height=600):
-    gj = load_geojson()
-    if gj is None:
-        st.info("Run `python build_graph.py` once to create data/districts_simplified.geojson and show the map.")
-        return
-    fig = px.choropleth(data, geojson=gj, locations="district_id", featureidkey="properties.district_id",
-                        color=color, color_continuous_scale=scale, range_color=rng,
-                        hover_name="district", hover_data=hover or {}, labels={color: label or color})
-    fig.update_geos(fitbounds="locations", visible=False, bgcolor="rgba(0,0,0,0)")
-    fig.update_traces(marker_line_width=0.3, marker_line_color="#070B14")
-    fig.update_layout(coloraxis_colorbar=dict(thickness=10, len=0.5, title=dict(text=label or color),
-                                              outlinewidth=0, tickfont=dict(size=11)))
-    show(fig, height=height, margin=dict(l=0, r=0, t=0, b=0))
-    on_map = {f["properties"]["district_id"] for f in gj["features"]}
-    missing = len(set(data["district_id"]) - on_map)
-    if missing:
-        st.caption(f"{missing} districts could not be drawn because their names do not match the shapefile.")
+def gauge(value, height=290):
+    """Speedometer coloured with the five drought categories."""
+    steps = [dict(range=[-3, -2], color=CATS["Extreme drought"]), dict(range=[-2, -1.5], color=CATS["Severe drought"]),
+             dict(range=[-1.5, -1], color=CATS["Moderate drought"]), dict(range=[-1, 1], color=CATS["Near normal"]),
+             dict(range=[1, 3], color=CATS["Wet"])]
+    fig = go.Figure(go.Indicator(mode="gauge+number", value=value, number=dict(valueformat=".2f", font=dict(size=46, color=INK)),
+                                 gauge=dict(axis=dict(range=[-3, 3], tickvals=[-3, -2, -1, 0, 1, 2, 3], tickfont=dict(size=12)),
+                                            bar=dict(color=INK, thickness=0.26), bgcolor="white", borderwidth=0, steps=steps)))
+    show(fig, height=height, margin=dict(l=20, r=20, t=30, b=0))
 
 
 if not (DATA / "composite_drought_index.csv").exists():
@@ -272,7 +329,7 @@ df = load_composite()
 dates = [pd.Timestamp(d) for d in sorted(df["date"].unique())]
 
 # ------------------------------------------------------------------ top bar, navigation, controls
-st.markdown(f'<div class="topbar"><div class="logo">INDIA <b>DROUGHT</b> MONITOR</div>'
+st.markdown(f'<div class="topbar"><div class="logo">🌦️ <span>India Drought Monitor</span></div>'
             f'<div class="live"><i></i>Data to {dates[-1]:%B %Y} &middot; {df["district_id"].nunique()} districts</div></div>',
             unsafe_allow_html=True)
 page = st.radio("Screen", PAGES, horizontal=True, label_visibility="collapsed")
@@ -322,51 +379,73 @@ if page == PAGES[0]:
         f'<h1><b>{s_now["in_drought"]} of {s_now["n_valid"]}</b> districts are in drought.</h1>'
         f'<p class="lead">{change} {where}</p>'
         f'<div class="stripes">{"".join(cells)}</div><div class="axis">{labels}</div>'
-        f'<div class="cap">One stripe per month since {dates[0]:%Y}. Orange-red means India was drier than usual, '
-        f'blue wetter. The white outline is the month you picked.</div></div>', unsafe_allow_html=True)
+        f'<div class="cap">One stripe per month since {dates[0]:%Y}. Red and orange mean India was drier than usual, '
+        f'blue wetter. The dark outline is the month you picked.</div></div>', unsafe_allow_html=True)
 
     delta = "" if s_prev is None else f"{s_now['in_drought'] - s_prev['in_drought']:+d} vs previous month"
     worst_name = states.iloc[0]["state"] if len(states) and states.iloc[0]["in_drought"] > 0 else "None"
     kpis([("Districts in drought", f"{s_now['in_drought']}", delta or f"of {s_now['n_valid']} with data", "warn"),
           ("Severe or extreme", f"{s_now['severe_or_worse']}", "index below -1.5", "bad"),
           ("India average index", f"{s_now['mean_index']:.2f}", "0 is normal; negative is drier", "cool"),
-          ("Most affected state", worst_name, "", "")])
+          ("Most affected state", worst_name, "", "pop")])
 
     mode = st.radio("Map", ["This month", "Drought-prone districts", "Time-lapse"], horizontal=True,
                     label_visibility="collapsed")
-    legend()
-    if mode == "This month":
-        draw_map(snap, INDEX, DIVERGING, rng=(-2.5, 2.5), label=INDEX, hover={"state": True, "category": True})
-    elif mode == "Drought-prone districts":
-        draw_map(freq, "pct_months_in_drought", SEQUENTIAL, label="% of months in drought",
-                 hover={"state": True, "months": True})
-        say("Bright districts are dry again and again over the whole record, not only this month.", "warn")
-    else:
-        yrs = sorted(view["date"].dt.year.unique())
-        y0, y1 = st.select_slider("Years to replay", options=yrs, value=(max(yrs[0], yrs[-1] - 7), yrs[-1]))
-        say("Press <b>Play</b> under the map, or drag the slider. Orange and red are drier than normal, blue is wetter. "
-            "Watch the dry spells spread and recover.")
-        timelapse(view, INDEX, y0, y1)
+    with panel():
+        if mode == "This month":
+            chart_title(f"Drought category by district, {when:%B %Y}", "Hover a district for its name, state and value.")
+            draw_cat_map(snap, INDEX)
+        elif mode == "Drought-prone districts":
+            chart_title("Which districts are dry again and again", "Share of months since 2001 spent in drought.")
+            draw_map(freq, "pct_months_in_drought", SEQUENTIAL, label="% of months in drought",
+                     hover={"state": True, "months": True})
+        else:
+            yrs = sorted(view["date"].dt.year.unique())
+            y0, y1 = st.select_slider("Years to replay", options=yrs, value=(max(yrs[0], yrs[-1] - 7), yrs[-1]))
+            chart_title("Time-lapse", "Press Play under the map, or drag the slider.")
+            timelapse(view, INDEX, y0, y1)
 
-    with st.expander("Go deeper: states, history and repeat-offender districts"):
-        left, right = st.columns(2)
-        with left:
-            chart_title(f"Worst-hit states in {when:%b %Y} (% of districts in drought)")
-            top = states.head(10).sort_values("pct_in_drought")
-            fig = px.bar(top, x="pct_in_drought", y="state", orientation="h", labels={"pct_in_drought": "", "state": ""})
-            fig.update_traces(marker_color=AMBER)
-            show(fig, height=380, margin=dict(l=0, r=10, t=10, b=0))
-        with right:
-            chart_title("Share of India's districts in drought, month by month")
-            trend = du.national_trend(view, INDEX)
-            fig = px.area(trend, x="date", y="pct_drought", labels={"pct_drought": "% in drought", "date": ""})
-            fig.update_traces(line_color=FIRE, fillcolor="rgba(255,90,54,0.22)")
-            mark = trend[trend["date"] == when]
-            if len(mark):
-                fig.add_trace(go.Scatter(x=mark["date"], y=mark["pct_drought"], mode="markers", name="Selected month",
-                                         marker=dict(size=11, color=CYAN, line=dict(color="white", width=2))))
-            show(fig, height=380, margin=dict(l=0, r=10, t=10, b=0), showlegend=False)
-        chart_title("Ten most drought-prone districts")
+    left, right = st.columns([2, 3])
+    with left:
+        with panel():
+            chart_title("Mix of conditions", f"All districts, {when:%b %Y}")
+            counts = snap["category"].value_counts().reindex(CAT5).fillna(0)
+            fig = go.Figure(go.Pie(labels=list(counts.index), values=counts.tolist(), hole=0.62, sort=False,
+                                   marker=dict(colors=[CATS[c] for c in counts.index], line=dict(color="white", width=3)),
+                                   textinfo="percent", textfont=dict(size=13),
+                                   hovertemplate="%{label}: %{value} districts (%{percent})<extra></extra>"))
+            fig.add_annotation(text=f"<b>{s_now['in_drought']}</b><br>in drought", x=0.5, y=0.5, showarrow=False,
+                               font=dict(size=22, color=INK))
+            show(fig, height=380, margin=dict(l=10, r=10, t=10, b=60), legend=dict(orientation="h", y=-0.05, x=0.5, xanchor="center"))
+    with right:
+        with panel():
+            chart_title("State by state", "Share of each state's districts in each category (worst 12 states).")
+            mix = snap.groupby(["state", "category"]).size().unstack(fill_value=0).reindex(columns=CAT5, fill_value=0)
+            pct = mix.div(mix.sum(axis=1).clip(lower=1), axis=0) * 100
+            order = pct[DROUGHT_CATS].sum(axis=1).sort_values(ascending=False).head(12).index.tolist()
+            fig = go.Figure()
+            for c in CAT5:
+                fig.add_trace(go.Bar(y=order, x=pct.loc[order, c].tolist(), name=c, orientation="h", marker_color=CATS[c],
+                                     hovertemplate="%{y}: %{x:.0f}% " + c + "<extra></extra>"))
+            fig.update_layout(barmode="stack", bargap=0.25)
+            fig.update_xaxes(range=[0, 100], ticksuffix="%")
+            fig.update_yaxes(autorange="reversed")
+            show(fig, height=380, margin=dict(l=0, r=10, t=50, b=0))
+
+    with panel():
+        chart_title("India's drought footprint over time",
+                    "Share of districts in each category, month by month. The dotted line is the month you picked.")
+        tr = category_trend(INDEX)
+        fig = go.Figure()
+        for c in CAT5:
+            fig.add_trace(go.Scatter(x=tr.index, y=tr[c], name=c, mode="lines", stackgroup="one",
+                                     line=dict(width=0.5, color=CATS[c]), fillcolor=CATS[c],
+                                     hovertemplate="%{y:.0f}% " + c + "<extra></extra>"))
+        fig.add_shape(type="line", x0=when, x1=when, y0=0, y1=1, yref="paper", line=dict(color=INK, width=2, dash="dot"))
+        fig.update_yaxes(range=[0, 100], ticksuffix="%")
+        show(fig, height=360, margin=dict(l=0, r=10, t=50, b=0), hovermode="x unified")
+
+    with st.expander("Go deeper: the ten most drought-prone districts"):
         hot = freq.merge(spells, on="district_id").sort_values("pct_months_in_drought", ascending=False).head(10)
         hot = hot[["state", "district", "pct_months_in_drought", "longest_spell_months", "spell_period"]].round(1)
         hot.columns = ["State", "District", "% months in drought", "Longest spell (months)", "Longest spell period"]
@@ -388,56 +467,67 @@ elif page == PAGES[1]:
         say(f"<b>{district}</b> has been in drought in <b>{pct:.0f}%</b> of months since {dates[0]:%Y}, more often than "
             f"{du.percentile_drier_than(freq, did):.0f}% of districts.", "warn" if pct > 20 else "")
     has_now = len(row_now) and pd.notna(row_now[INDEX].iloc[0])
-    cards = [(f"{INDEX} in {when:%b %Y}", f"{row_now[INDEX].iloc[0]:.2f}" if has_now else "no data",
-              row_now["category"].iloc[0] if has_now else "", "cool")]
+    cards = []
     if len(my):
         cards.append(("Months in drought", f"{my['pct_months_in_drought'].iloc[0]:.0f}%", "whole record", "warn"))
     if len(my_spell):
-        cards.append(("Longest spell", f"{my_spell['longest_spell_months'].iloc[0]} months", my_spell["spell_period"].iloc[0], ""))
+        cards.append(("Longest spell", f"{my_spell['longest_spell_months'].iloc[0]} months", my_spell["spell_period"].iloc[0], "pop"))
     if fc is not None and did in set(fc["district_id"]):
         f = fc[fc["district_id"] == did].iloc[0]
         lab = pd.Timestamp(year=int(f["forecast_year"]), month=int(f["forecast_month"]), day=1).strftime("%b %Y")
         cards.append((f"Chance of drought, {lab}", f"{f['prob_drought'] * 100:.0f}%",
-                      f"likely {f['range_low_80']:.2f} to {f['range_high_80']:.2f}",
-                      "bad" if f["prob_drought"] >= 0.5 else "good"))
+                      f"likely {f['range_low_80']:.2f} to {f['range_high_80']:.2f}", "bad" if f["prob_drought"] >= 0.5 else "good"))
     kpis(cards)
 
-    compare = st.checkbox("Compare with the state average")
-    fig = go.Figure()
-    ok = series[INDEX].notna().any()
-    lo = min(-3.0, float(series[INDEX].min() - 0.2)) if ok else -3.0
-    hi = max(3.0, float(series[INDEX].max() + 0.2)) if ok else 3.0
-    for y0, y1, col in [(lo, -2.0, "#FF3B1F"), (-2.0, -1.5, "#FF7A29"), (-1.5, -1.0, "#F5B546")]:
-        fig.add_hrect(y0=y0, y1=y1, fillcolor=col, opacity=0.14, line_width=0, layer="below")
-    fig.add_trace(go.Scatter(x=series["date"], y=series[INDEX], mode="lines", name=district,
-                             line=dict(color=CYAN, width=2.5)))
-    if compare:
-        sa = du.state_average(view, state, INDEX)
-        fig.add_trace(go.Scatter(x=sa["date"], y=sa[INDEX], mode="lines", name=f"{state} average",
-                                 line=dict(dash="dash", color=MUTED, width=2)))
-    fig.update_yaxes(range=[lo, hi], title=INDEX)
-    chart_title(f"{district}, {state}: glowing bands mark drought levels")
-    show(fig, height=420, margin=dict(l=0, r=10, t=50, b=0))
+    g, t = st.columns([2, 5])
+    with g:
+        with panel():
+            chart_title(f"{INDEX} in {when:%b %Y}", row_now["category"].iloc[0] if has_now else "no data this month")
+            if has_now:
+                gauge(float(row_now[INDEX].iloc[0]))
+            else:
+                st.info("No data for this district in the chosen month.")
+    with t:
+        with panel():
+            chart_title(f"{district}, {state}: the long view", "Red fill = months in drought. Dashed line is the -1.0 drought threshold.")
+            compare = st.checkbox("Compare with the state average")
+            vals = series[INDEX]
+            fig = go.Figure()
+            fig.add_trace(go.Scatter(x=series["date"], y=[-1.0] * len(series), mode="lines", line=dict(width=0),
+                                     showlegend=False, hoverinfo="skip"))
+            fig.add_trace(go.Scatter(x=series["date"], y=np.minimum(vals.fillna(0).to_numpy(), -1.0), mode="lines",
+                                     line=dict(width=0), fill="tonexty", fillcolor="rgba(220,38,38,0.35)",
+                                     showlegend=False, hoverinfo="skip"))
+            fig.add_trace(go.Scatter(x=series["date"], y=vals, mode="lines", name=district, line=dict(color=INDIGO, width=2.4)))
+            if compare:
+                sa = du.state_average(view, state, INDEX)
+                fig.add_trace(go.Scatter(x=sa["date"], y=sa[INDEX], mode="lines", name=f"{state} average",
+                                         line=dict(dash="dot", color=CORAL, width=2)))
+            fig.add_hline(y=-1.0, line_dash="dash", line_color=CATS["Severe drought"], line_width=1.5)
+            fig.update_yaxes(title=INDEX)
+            show(fig, height=310, margin=dict(l=0, r=10, t=40, b=0))
 
-    with st.expander("Go deeper: what is behind it, and year-by-month view"):
-        a, b = st.columns(2)
-        with a:
-            comp = series.melt(id_vars="date", value_vars=["SPI", "VCI_scaled", "GWSI"], var_name="component", value_name="value")
-            comp["component"] = comp["component"].map({"SPI": "Rainfall (SPI-3)", "VCI_scaled": "Vegetation (VCI, scaled)",
-                                                       "GWSI": "Groundwater (GWSI)"})
-            chart_title("The three signals")
-            fig = px.line(comp, x="date", y="value", color="component", labels={"date": ""})
-            show(fig, height=360, margin=dict(l=0, r=10, t=60, b=0))
-            st.caption("Gaps in the groundwater line mean no measurement exists for those months.")
-        with b:
-            mat = du.calendar_matrix(series, INDEX)
-            fig = px.imshow(mat.to_numpy(), x=MONTHS, y=[str(y) for y in mat.index], color_continuous_scale=DIVERGING,
-                            zmin=-2.5, zmax=2.5, aspect="auto", labels=dict(color=INDEX))
-            fig.update_layout(coloraxis_colorbar=dict(thickness=10, outlinewidth=0))
-            chart_title("Year by month")
-            show(fig, height=360, margin=dict(l=0, r=10, t=10, b=0))
-    st.download_button("Download this district's data (CSV)", to_csv_bytes(series.drop(columns=["category"])),
-                       file_name=f"{district}_{state}_drought.csv".replace(" ", "_"), mime="text/csv")
+    with panel():
+        chart_title("What is behind it", "Rainfall, vegetation and groundwater each in their own lane.")
+        lanes = [("SPI", "Rainfall (SPI-3)", SKY), ("VCI_scaled", "Vegetation (VCI, scaled)", TEAL), ("GWSI", "Groundwater (GWSI)", VIOLET)]
+        fig = make_subplots(rows=3, cols=1, shared_xaxes=True, vertical_spacing=0.07, subplot_titles=[l[1] for l in lanes])
+        for i, (col, name, colr) in enumerate(lanes, start=1):
+            fig.add_trace(go.Scatter(x=series["date"], y=series[col], mode="lines", name=name, line=dict(color=colr, width=2),
+                                     fill="tozeroy", showlegend=False), row=i, col=1)
+            fig.add_hline(y=0, line_color="#D9D2EE", line_width=1, row=i, col=1)
+        show(fig, height=520, margin=dict(l=0, r=10, t=40, b=0))
+        st.caption("Gaps in the groundwater lane mean no measurement exists for those months.")
+
+    with st.expander("Go deeper: year-by-month view and download"):
+        mat = du.calendar_matrix(series, INDEX)
+        fig = px.imshow(mat.to_numpy(), x=MONTHS, y=[str(y) for y in mat.index], color_continuous_scale=DIVERGING,
+                        zmin=-2.5, zmax=2.5, aspect="auto", labels=dict(color=INDEX))
+        fig.update_traces(xgap=2, ygap=2)
+        fig.update_layout(coloraxis_colorbar=dict(thickness=12, outlinewidth=0))
+        chart_title("Year by month")
+        show(fig, height=520, margin=dict(l=0, r=10, t=10, b=0))
+        st.download_button("Download this district's data (CSV)", to_csv_bytes(series.drop(columns=["category"])),
+                           file_name=f"{district}_{state}_drought.csv".replace(" ", "_"), mime="text/csv")
 
 # ================================================================== 3. Forecast
 elif page == PAGES[2]:
@@ -450,16 +540,47 @@ elif page == PAGES[2]:
         kpis([("Forecast in drought", f"{int((fc['forecast_cdi2'] <= du.DROUGHT).sum())}", "districts", "warn"),
               ("Expected number in drought", f"{fc['prob_drought'].sum():.0f}", "sum of all chances", "cool"),
               ("Chance 50% or more", f"{int((fc['prob_drought'] >= 0.5).sum())}", "districts", "bad"),
-              ("Average chance", f"{fc['prob_drought'].mean() * 100:.0f}%", "across all districts", "")])
-        fcm = fc.assign(chance_pct=(fc["prob_drought"] * 100).round(0))
-        draw_map(fcm, "chance_pct", SEQUENTIAL, rng=(0, 100), label="Chance of drought (%)",
-                 hover={"state": True, "forecast_cdi2": ":.2f"})
-        chart_title("Districts to watch: highest chance of drought")
-        t = fc.sort_values("prob_drought", ascending=False).head(10)
-        t = t.assign(**{"Chance (%)": (t["prob_drought"] * 100).round(0)})
-        t = t[["state", "district", "forecast_cdi2", "range_low_80", "range_high_80", "Chance (%)"]].round(2)
-        t.columns = ["State", "District", "Forecast", "Low (80%)", "High (80%)", "Chance (%)"]
-        st.dataframe(t, hide_index=True)
+              ("Average chance", f"{fc['prob_drought'].mean() * 100:.0f}%", "across all districts", "pop")])
+        with panel():
+            chart_title(f"Chance of drought in {f_label}", "Lavender is unlikely, red is very likely.")
+            draw_map(fc.assign(chance_pct=(fc["prob_drought"] * 100).round(0)), "chance_pct", SEQUENTIAL, rng=(0, 100),
+                     label="Chance of drought (%)", hover={"state": True, "forecast_cdi2": ":.2f"})
+
+        a, b = st.columns([3, 2])
+        with a:
+            with panel():
+                chart_title("Districts to watch", "Best guess with its likely (80%) range. Colour shows the chance of drought.")
+                top = fc.sort_values("prob_drought", ascending=False).head(15)
+                lab = (top["district"] + ", " + top["state"]).tolist()
+                fig = go.Figure(go.Scatter(
+                    x=top["forecast_cdi2"].tolist(), y=lab, mode="markers",
+                    error_x=dict(type="data", symmetric=False, array=(top["range_high_80"] - top["forecast_cdi2"]).tolist(),
+                                 arrayminus=(top["forecast_cdi2"] - top["range_low_80"]).tolist(), color="#B8B2D6", thickness=2.5, width=0),
+                    marker=dict(size=14, color=top["prob_drought"].tolist(), colorscale=SEQUENTIAL, cmin=0, cmax=1,
+                                line=dict(color="white", width=2), colorbar=dict(thickness=10, title=dict(text="Chance"), tickformat=".0%")),
+                    hovertemplate="%{y}<br>Forecast %{x:.2f}<extra></extra>"))
+                fig.add_vline(x=du.DROUGHT, line_dash="dash", line_color=CATS["Severe drought"], line_width=1.5)
+                fig.update_yaxes(autorange="reversed")
+                fig.update_xaxes(title="Forecast index (left of the dashed line = drought)")
+                show(fig, height=470, margin=dict(l=0, r=10, t=10, b=0))
+        with b:
+            with panel():
+                chart_title("How sure are we, overall?", "Number of districts at each level of chance.")
+                fig = go.Figure(go.Histogram(x=(fc["prob_drought"] * 100).tolist(), xbins=dict(start=0, end=100, size=10),
+                                             marker=dict(color=MAGENTA, line=dict(color="white", width=1.5)),
+                                             hovertemplate="%{x}% chance: %{y} districts<extra></extra>"))
+                fig.update_xaxes(title="Chance of drought (%)", range=[0, 100])
+                fig.update_yaxes(title="Districts")
+                show(fig, height=230, margin=dict(l=0, r=10, t=10, b=0))
+                chart_title("Highest average chance by state")
+                st_avg = fc.groupby("state")["prob_drought"].mean().sort_values(ascending=False).head(6).sort_values() * 100
+                fig = go.Figure(go.Bar(x=st_avg.tolist(), y=st_avg.index.tolist(), orientation="h",
+                                       marker=dict(color=st_avg.tolist(), colorscale=SEQUENTIAL, cmin=0, cmax=100),
+                                       text=[f"{v:.0f}%" for v in st_avg], textposition="outside",
+                                       hovertemplate="%{y}: %{x:.0f}%<extra></extra>"))
+                fig.update_xaxes(range=[0, max(100, float(st_avg.max()) + 10) if len(st_avg) else 100], title="")
+                show(fig, height=230, margin=dict(l=0, r=30, t=10, b=0))
+
         with st.expander("Alerts: get warned automatically"):
             a1, a2 = st.columns([1, 2])
             thr = a1.slider("Alert when the chance of drought is at least (%)", 30, 90, 50, step=5, key="al_thr")
@@ -516,9 +637,10 @@ elif page == PAGES[3]:
         info = (df.sort_values("date").groupby("district_id")
                   .agg(state=("state", "last"), district=("district", "last"), vci=("VCI_scaled", "last")).reset_index())
         sc = tbl.merge(info, on="district_id", how="inner")
+        vci = sc["vci"].to_numpy()
         sc["spi_scn"] = su.scenario_spi(sc, pct)
-        sc["cdi2_scn"] = su.scenario_cdi2(sc["spi_scn"].to_numpy(), sc["vci"].to_numpy())
-        base = su.scenario_cdi2(su.scenario_spi(sc, 100), sc["vci"].to_numpy())
+        sc["cdi2_scn"] = su.scenario_cdi2(sc["spi_scn"].to_numpy(), vci)
+        base = su.scenario_cdi2(su.scenario_spi(sc, 100), vci)
         sc["category"] = du.classify(sc["cdi2_scn"])
         n_scn, n_base = int((sc["cdi2_scn"] <= du.DROUGHT).sum()), int((base <= du.DROUGHT).sum())
         by_state = (sc.assign(in_d=sc["cdi2_scn"] <= du.DROUGHT).groupby("state", as_index=False)
@@ -527,17 +649,39 @@ elif page == PAGES[3]:
         by_state = by_state.sort_values(["pct", "in_drought"], ascending=False)
         worst = by_state.iloc[0]["state"] if len(by_state) and by_state.iloc[0]["in_drought"] > 0 else "None"
         kpis([("Districts in drought", f"{n_scn}", f"of {len(sc)}; {n_scn - n_base:+d} vs average rain", "bad" if n_scn > n_base else "warn"),
-              ("Severe or extreme", f"{int((sc['cdi2_scn'] <= -1.5).sum())}", "index below -1.5", "bad"),
+              ("Severe or extreme", f"{int((sc['cdi2_scn'] <= -1.5).sum())}", "index below -1.5", "pop"),
               ("Average rainfall signal", f"{sc['spi_scn'].mean():.2f}", "SPI-3; 0 is normal", "cool"),
-              ("Most affected state", worst, "", "")])
-        legend()
-        draw_map(sc, "cdi2_scn", DIVERGING, rng=(-2.5, 2.5), label="CDI2 under this scenario",
-                 hover={"state": True, "category": True})
-        chart_title("States with the most districts in drought under this scenario")
-        top = by_state.head(10).sort_values("pct")
-        fig = px.bar(top, x="pct", y="state", orientation="h", labels={"pct": "% of districts in drought", "state": ""})
-        fig.update_traces(marker_color=FIRE)
-        show(fig, height=360, margin=dict(l=0, r=10, t=10, b=0))
+              ("Most affected state", worst, "", "good")])
+        with panel():
+            chart_title(f"Drought map if rain is {pct}% of normal", f"Window: {window}")
+            draw_cat_map(sc, "cdi2_scn")
+
+        l, r = st.columns(2)
+        with l:
+            with panel():
+                chart_title("How fast drought grows as rain falls", "Districts in drought for every rainfall level. The dot is your choice.")
+                grid = list(range(30, 155, 5))
+                counts = [int((su.scenario_cdi2(su.scenario_spi(sc, p), vci) <= du.DROUGHT).sum()) for p in grid]
+                fig = go.Figure()
+                fig.add_trace(go.Scatter(x=grid, y=counts, mode="lines", line=dict(color=CORAL, width=3, shape="spline"),
+                                         fill="tozeroy", fillcolor="rgba(255,107,107,0.18)", name="Districts in drought",
+                                         hovertemplate="%{x}% of normal rain: %{y} districts<extra></extra>"))
+                fig.add_trace(go.Scatter(x=[pct], y=[n_scn], mode="markers", name="Your scenario",
+                                         marker=dict(size=16, color=INDIGO, line=dict(color="white", width=3))))
+                fig.add_vline(x=100, line_dash="dot", line_color=MUTED, line_width=1)
+                fig.update_xaxes(title="Rain as % of normal", ticksuffix="%")
+                fig.update_yaxes(title="Districts in drought")
+                show(fig, height=330, margin=dict(l=0, r=10, t=50, b=0))
+        with r:
+            with panel():
+                chart_title("States most affected", "Share of each state's districts in drought under this scenario.")
+                top = by_state.head(10).sort_values("pct")
+                fig = go.Figure(go.Bar(x=top["pct"].tolist(), y=top["state"].tolist(), orientation="h",
+                                       marker=dict(color=top["pct"].tolist(), colorscale=SEQUENTIAL, cmin=0, cmax=100),
+                                       text=[f"{v:.0f}%" for v in top["pct"]], textposition="outside",
+                                       hovertemplate="%{y}: %{x:.0f}%<extra></extra>"))
+                fig.update_xaxes(range=[0, 115], title="")
+                show(fig, height=330, margin=dict(l=0, r=30, t=10, b=0))
         say("How it is worked out: each district's 3-month rainfall total is set to the chosen % of its own normal, turned "
             "into an SPI-3 with the same gamma fit as the main index, and averaged with its latest vegetation signal "
             "(held fixed, because plants react more slowly than rain). Real outcomes will vary.", "warn")
@@ -570,14 +714,30 @@ elif page == PAGES[4]:
         if skill is None:
             st.info("Run `python forecast_multi_horizon.py` to create data/horizon_skill.csv.")
         else:
-            sk = skill.rename(columns={"ridge_rmse": "Model", "zero_rmse": "Always 'normal'", "persistence_rmse": "Repeat this month"})
-            long = sk.melt(id_vars="horizon_months", value_vars=["Model", "Always 'normal'", "Repeat this month"],
-                           var_name="Method", value_name="RMSE")
-            chart_title("Forecast error by months ahead (lower is better)")
-            fig = px.line(long, x="horizon_months", y="RMSE", color="Method", markers=True,
-                          labels={"horizon_months": "Months ahead", "RMSE": "Error (RMSE)"},
-                          color_discrete_map={"Model": CYAN, "Always 'normal'": "#94A3B8", "Repeat this month": AMBER})
-            show(fig, height=380, margin=dict(l=0, r=10, t=50, b=0))
+            sk = skill.sort_values("horizon_months")
+            a, b = st.columns(2)
+            with a:
+                with panel():
+                    chart_title("How much better than guessing 'normal'", "Teal bars beat the 'normal' guess; red bars do not.")
+                    v = sk["vs_zero_pct"].tolist()
+                    fig = go.Figure(go.Bar(x=[f"{int(h)} mo" for h in sk["horizon_months"]], y=v,
+                                           marker_color=[TEAL if x > 0 else CORAL for x in v],
+                                           text=[f"{x:.1f}%" for x in v], textposition="outside",
+                                           hovertemplate="%{x} ahead: %{y:.1f}% better<extra></extra>"))
+                    fig.add_hline(y=0, line_color=INK, line_width=1)
+                    fig.update_yaxes(title="% lower error than 'normal'")
+                    show(fig, height=360, margin=dict(l=0, r=10, t=20, b=0))
+            with b:
+                with panel():
+                    chart_title("Forecast error by months ahead", "Lower is better. The gap closes as we look further ahead.")
+                    fig = go.Figure()
+                    for col, name, colr, dash in [("ridge_rmse", "Model", INDIGO, "solid"), ("zero_rmse", "Always 'normal'", "#94A3B8", "dash"),
+                                                  ("persistence_rmse", "Repeat this month", AMBER, "dot")]:
+                        fig.add_trace(go.Scatter(x=sk["horizon_months"], y=sk[col], mode="lines+markers", name=name,
+                                                 line=dict(color=colr, width=3, dash=dash), marker=dict(size=9, line=dict(color="white", width=1.5))))
+                    fig.update_xaxes(title="Months ahead", dtick=1)
+                    fig.update_yaxes(title="Error (RMSE)")
+                    show(fig, height=360, margin=dict(l=0, r=10, t=50, b=0))
             say("The model clearly wins at one month, then slides back to the 'normal' line. We report this limit instead of hiding it.", "warn")
             with st.expander("Go deeper: the numbers and the outlook at each lead time"):
                 tbl = skill[["horizon_months", "ridge_r2", "vs_zero_pct"]].round(3)
@@ -596,15 +756,22 @@ elif page == PAGES[4]:
         if rel is None:
             st.info("Run `python calibration_check.py` to create data/calibration_reliability.csv.")
         else:
-            fig = go.Figure()
-            fig.add_trace(go.Scatter(x=[0, 100], y=[0, 100], mode="lines", name="Perfect", line=dict(dash="dash", color="#94A3B8")))
-            fig.add_trace(go.Scatter(x=rel["forecast_prob"] * 100, y=rel["observed_freq"] * 100, mode="lines+markers",
-                                     name="This model", line=dict(color=AMBER, width=3), marker=dict(size=9)))
-            fig.update_layout(xaxis_title="Forecast chance of drought (%)", yaxis_title="How often it really happened (%)")
-            chart_title("Reliability: stated chance versus reality")
-            show(fig, height=400, margin=dict(l=0, r=10, t=50, b=0))
-            say("Points close to the dashed line mean that when we say 30%, drought really happens about 30% of the time. "
-                "Each year was forecast using only earlier years.")
+            with panel():
+                chart_title("Reliability: stated chance versus reality",
+                            "Bigger bubbles = more cases. Bubbles on the dashed line mean the chance we state matches what happens.")
+                nmax = max(float(rel["n"].max()), 1.0)
+                sizes = (12 + 30 * np.sqrt(rel["n"] / nmax)).tolist()
+                fig = go.Figure()
+                fig.add_trace(go.Scatter(x=[0, 100], y=[0, 100], mode="lines", name="Perfect", line=dict(dash="dash", color="#94A3B8")))
+                fig.add_trace(go.Scatter(x=(rel["forecast_prob"] * 100).tolist(), y=(rel["observed_freq"] * 100).tolist(),
+                                         mode="lines+markers", name="This model", line=dict(color=CORAL, width=2.5),
+                                         marker=dict(size=sizes, color=CORAL, opacity=0.85, line=dict(color="white", width=2)),
+                                         customdata=rel["n"].tolist(),
+                                         hovertemplate="We said %{x:.0f}%, it happened %{y:.0f}% of the time<br>%{customdata} cases<extra></extra>"))
+                fig.update_xaxes(title="Forecast chance of drought (%)", range=[0, 100])
+                fig.update_yaxes(title="How often it really happened (%)", range=[0, 100])
+                show(fig, height=440, margin=dict(l=0, r=10, t=50, b=0))
+            say("Each year was forecast using only earlier years, so this is an honest test, not a fit to the past.")
             with st.expander("Go deeper: the table behind the chart"):
                 st.dataframe(rel[["forecast_prob", "observed_freq", "n"]].assign(
                     forecast_prob=lambda d: (d["forecast_prob"] * 100).round(1),
@@ -616,13 +783,16 @@ elif page == PAGES[4]:
         if comp is None:
             st.info("Run `python compare_models.py` to create data/model_comparison.csv.")
         else:
-            comp2 = comp.assign(Type=np.where(comp["Model"].isin(du.BASELINES), "Baseline", "Model"))
-            chart_title("Test error by model (lower is better)")
-            fig = px.bar(comp2.sort_values("RMSE", ascending=False), x="RMSE", y="Model", orientation="h", color="Type",
-                         color_discrete_map={"Baseline": "#64748B", "Model": CYAN}, text="RMSE")
-            fig.update_traces(texttemplate="%{text:.3f}")
-            fig.update_layout(yaxis_title="")
-            show(fig, height=380, margin=dict(l=0, r=10, t=40, b=0))
+            cm = comp.sort_values("RMSE", ascending=False)
+            best_name = comp.sort_values("RMSE").iloc[0]["Model"]
+            colors = ["#CBD5E1" if m in du.BASELINES else (TEAL if m == best_name else INDIGO) for m in cm["Model"]]
+            with panel():
+                chart_title("Test error by model", "Lower is better. Grey = simple baselines, teal = best model.")
+                fig = go.Figure(go.Bar(x=cm["RMSE"].tolist(), y=cm["Model"].tolist(), orientation="h", marker_color=colors,
+                                       text=[f"{v:.3f}" for v in cm["RMSE"]], textposition="outside",
+                                       hovertemplate="%{y}: RMSE %{x:.3f}<extra></extra>"))
+                fig.update_xaxes(range=[0, float(cm["RMSE"].max()) * 1.15], title="RMSE")
+                show(fig, height=380, margin=dict(l=0, r=40, t=10, b=0))
             say("Every real model beats the two baselines, but they are statistically tied with each other. "
                 "A simple model is as good as a deep one, so we use the simple one.")
         sig = load_csv("significance_results.csv")
@@ -633,9 +803,10 @@ elif page == PAGES[4]:
         if shap_df is not None:
             with st.expander("Go deeper: what the models pay attention to (SHAP)"):
                 sh = shap_df.sort_values("mean_abs_shap").tail(12)
-                fig = px.bar(sh, x="mean_abs_shap", y="feature", orientation="h", labels={"mean_abs_shap": "Mean |SHAP|", "feature": ""})
-                fig.update_traces(marker_color=VIOLET)
-                show(fig, height=400, margin=dict(l=0, r=10, t=10, b=0))
+                fig = go.Figure(go.Bar(x=sh["mean_abs_shap"].tolist(), y=sh["feature"].tolist(), orientation="h",
+                                       marker=dict(color=sh["mean_abs_shap"].tolist(), colorscale=[[0, "#C4B5FD"], [1, INDIGO]])))
+                fig.update_xaxes(title="Mean |SHAP|")
+                show(fig, height=410, margin=dict(l=0, r=10, t=10, b=0))
                 st.caption("_lag1, _lag2, _lag3 are values from 1, 2 and 3 months earlier. GWSI_known says whether groundwater was measured.")
         if pred is not None:
             cols = du.model_columns(pred)
@@ -649,31 +820,39 @@ elif page == PAGES[4]:
                 shown = st.multiselect("Models to show", cols, default=[c for c in ["Persistence", "Ridge"] if c in cols])
                 if len(dp):
                     long = dp.melt(id_vars="date", value_vars=["Actual"] + shown, var_name="series", value_name="CDI2")
-                    fig = px.line(long, x="date", y="CDI2", color="series", labels={"date": ""}, color_discrete_map={"Actual": "#FFFFFF"})
+                    fig = px.line(long, x="date", y="CDI2", color="series", labels={"date": ""}, color_discrete_map={"Actual": INK})
+                    fig.update_traces(selector=dict(name="Actual"), line=dict(width=3.5))
                     show(fig, height=360, margin=dict(l=0, r=10, t=50, b=0))
                 else:
                     st.info("Pick a district on the My district screen first.")
                 ref = "Ridge" if "Ridge" in cols else cols[0]
                 e1, e2 = st.columns(2)
                 em = du.error_by_month(pred, ref)
-                fig = px.bar(em, x="month", y="RMSE")
-                fig.update_traces(marker_color=AMBER)
-                fig.update_xaxes(tickmode="array", tickvals=list(range(1, 13)), ticktext=MONTHS)
+                fig = go.Figure(go.Bar(x=[MONTHS[int(m) - 1] for m in em["month"]], y=em["RMSE"].tolist(),
+                                       marker=dict(color=em["RMSE"].tolist(), colorscale=[[0, "#FDE68A"], [1, CORAL]])))
                 with e1:
                     chart_title(f"{ref}: error by month")
-                    show(fig, height=320, margin=dict(l=0, r=10, t=10, b=0))
+                    show(fig, height=320, margin=dict(l=0, r=10, t=20, b=0))
                 e2.markdown(f"**{ref}: the 10 hardest states (RMSE)**")
                 e2.dataframe(du.error_by_state(pred, ref).head(10).round(3), hide_index=True)
 
 # ================================================================== 5. How it works
 else:
-    say("Three satellite and ground signals answer three different questions. We combine them into one number per district per month, then forecast it.")
+    say("Three signals answer three different questions. We combine them into one number per district per month, then forecast it.")
+    st.markdown(
+        '<div class="steps">'
+        '<div class="step s1"><b>1. Collect</b><span>Satellites and records: rainfall, plants, climate, groundwater.</span></div>'
+        '<div class="step s2"><b>2. Score</b><span>Compare each month with that district\'s own normal.</span></div>'
+        '<div class="step s3"><b>3. Combine</b><span>One index per district per month (CDI2).</span></div>'
+        '<div class="step s4"><b>4. Forecast</b><span>Look ahead with a range and a chance of drought.</span></div>'
+        '<div class="step s5"><b>5. Show</b><span>Maps, charts, what-if and alerts.</span></div>'
+        '</div>', unsafe_allow_html=True)
     st.markdown(
         '<div class="cards">'
-        '<div class="card"><h4>Rainfall (SPI-3)</h4><p>Is the last 3 months wetter or drier than usual for this district? Source: CHIRPS satellite rainfall.</p></div>'
-        '<div class="card"><h4>Vegetation (VCI)</h4><p>Are plants greener or browner than usual for this month? Source: MODIS NDVI at 1 km, detrended so slow greening is not mistaken for wet years.</p></div>'
-        '<div class="card"><h4>Groundwater (GWSI)</h4><p>Is the water table deeper than normal for the season? Where measured; records thin out after 2019.</p></div>'
-        '<div class="card"><h4>Forecast</h4><p>A ridge regression on this month and the last three, trained to 2021 and tested 2022 onward. Ranges and chances come from real past errors.</p></div>'
+        '<div class="card"><div class="ico">🌧️</div><h4>Rainfall (SPI-3)</h4><p>Is the last 3 months wetter or drier than usual for this district? Source: CHIRPS satellite rainfall.</p></div>'
+        '<div class="card"><div class="ico">🌱</div><h4>Vegetation (VCI)</h4><p>Are plants greener or browner than usual for this month? Source: MODIS NDVI at 1 km, detrended so slow greening is not mistaken for wet years.</p></div>'
+        '<div class="card"><div class="ico">💧</div><h4>Groundwater (GWSI)</h4><p>Is the water table deeper than normal for the season? Where measured; records thin out after 2019.</p></div>'
+        '<div class="card"><div class="ico">🔮</div><h4>Forecast</h4><p>A ridge regression on this month and the last three, trained to 2021 and tested 2022 onward. Ranges and chances come from real past errors.</p></div>'
         '</div>', unsafe_allow_html=True)
     st.markdown(
         '<div class="cards">'
@@ -692,8 +871,9 @@ else:
     with st.expander("Go deeper: groundwater coverage by year"):
         cov = du.coverage_by_year(df)
         no_gw = int((~df.groupby("district_id")["GWSI"].apply(lambda s: s.notna().any())).sum())
-        fig = px.bar(cov, x="year", y="pct_rows_with_data", labels={"pct_rows_with_data": "% of district-months", "year": ""})
-        fig.update_traces(marker_color=CYAN)
+        fig = go.Figure(go.Bar(x=cov["year"].tolist(), y=cov["pct_rows_with_data"].tolist(),
+                               marker=dict(color=cov["pct_rows_with_data"].tolist(), colorscale=[[0, "#E9E4F5"], [1, VIOLET]])))
+        fig.update_yaxes(title="% of district-months with data", range=[0, 100])
         show(fig, height=300, margin=dict(l=0, r=10, t=10, b=0))
         st.caption(f"{no_gw} districts have no groundwater data at all. Districts created after 2011 are matched to 2011 boundaries.")
     st.caption("Data: CHIRPS rainfall, MODIS vegetation and ERA5-Land climate via Google Earth Engine; NOAA ENSO index; district groundwater records.")
