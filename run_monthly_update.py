@@ -10,6 +10,7 @@ STEPS = [
     "calculate_gwsi.py",
     "calculate_composite_index.py",
     "verify_composite.py",
+    "prepare_ml_dataset.py",
     "forecast_multi_horizon.py",     # forecasts 1-6 months, ranges, probabilities
     "forecast_next_month.py",        # the map and table on the Forecast screen
     "check_alerts.py",               # sends drought alerts (Telegram / email) if you set them up
